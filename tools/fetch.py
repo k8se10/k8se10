@@ -9,6 +9,9 @@ from pathlib import Path
 USER = "k8se10"
 FORKS = {"VI-MW3-Emotes"}  # forks that count as own projects
 OUT = Path(__file__).with_name("data.json")
+# Last known download count of every release file ever seen: {repo: {asset id: [tag, count]}}.
+# Archived releases are drafts, which only the owner can see, so their counts live on here.
+LEDGER = Path(__file__).with_name("downloads.json")
 
 
 def get(url):
@@ -43,6 +46,7 @@ repos = [r for r in pages(f"users/{USER}/repos?per_page=100")
          if (not r["fork"] or r["name"] in FORKS) and r["name"].lower() != USER]
 commits, per_day, langs = {}, collections.defaultdict(collections.Counter), collections.Counter()
 downloads, releases = {}, {}
+ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
 for r in repos:
     n = r["name"]
     if r["size"]:
@@ -52,13 +56,18 @@ for r in repos:
     commits[n] = len(dates)
     for d in dates:
         per_day[d][n] += 1
-    rel = pages(f"repos/{USER}/{n}/releases?per_page=100")
-    releases[n] = len(rel)
-    downloads[n] = sum(a["download_count"] for x in rel for a in x["assets"])
+    rel = [x for x in pages(f"repos/{USER}/{n}/releases?per_page=100") if not x["draft"]]
+    seen = ledger.setdefault(n, {})
+    for x in rel:
+        for a in x["assets"]:
+            seen[str(a["id"])] = [x["tag_name"], a["download_count"]]
+    releases[n] = len({x["tag_name"] for x in rel} | {tag for tag, _ in seen.values()})
+    downloads[n] = sum(count for _, count in seen.values())
     size = json.loads(get(f"https://api.github.com/repos/{USER}/{n}/languages")[0])
     for k, v in size.items():
         langs[k] += v / sum(size.values())
 
+LEDGER.write_text(json.dumps(ledger, indent=1) + "\n", encoding="utf-8", newline="\n")
 total = sum(langs.values())
 order = sorted(days)
 OUT.write_text(json.dumps({
