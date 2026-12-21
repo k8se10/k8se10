@@ -35,5 +35,7 @@ Also: <a href="https://github.com/k8se10/isotherm-sans">Isotherm Sans</a>, the t
 
 <p align="center"><img src="assets/languages.svg" width="100%" alt="Languages used across my public projects"></p>
 <p align="center">
-<a href="https://ko-fi.com/officialk8"><img src="https://img.shields.io/badge/Support_on_Ko--fi-ff4b3e?style=for-the-badge&logo=kofi&logoColor=0f1214" alt="Support on Ko-fi"></a>
+<a href="https://www.youtube.com/@officialk8yt"><img src="https://img.shields.io/badge/OfficialK8-ff4b3e?style=for-the-badge&logo=youtube&logoColor=0f1214" alt="OfficialK8 on YouTube"></a>
+<a href="https://www.youtube.com/@officialk8music"><img src="https://img.shields.io/badge/OfficialK8_Music-a78bfa?style=for-the-badge&logo=youtubemusic&logoColor=0f1214" alt="OfficialK8 Music on YouTube"></a>
+<a href="https://ko-fi.com/officialk8"><img src="https://img.shields.io/badge/Support_on_Ko--fi-ffb52e?style=for-the-badge&logo=kofi&logoColor=0f1214" alt="Support on Ko-fi"></a>
 </p>
