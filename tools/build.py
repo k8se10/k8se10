@@ -1,10 +1,17 @@
 """Builds the profile SVGs. Run: python tools/fetch.py, then python tools/build.py
 (needs fonttools and brotli). .github/workflows/charts.yml does this every hour.
 
-The banner is a real hex dump: DUMP below is the message, one row of 16 bytes per
-line, and the bytes under the K8 mask are drawn as "patched". Edit DUMP to change it.
+Nothing on the page is typed in here. To change what it says, edit it on GitHub:
+  banner roles        your profile bio
+  card text, badges   each repo's description, topics, releases and README status badge
+  channel buttons     the social links on your profile
+Cards are ordered by recent commits. The first one is the big one, and new public repos
+appear by themselves. tools/style.json remembers the colour each repo was given.
+
+The banner is a real hex dump of the text beside it, with the bytes under K8 "patched".
 """
-import base64, datetime, io, json, random
+import base64, datetime, hashlib, html, io, json, random, re
+from urllib.parse import quote
 from pathlib import Path
 from xml.sax.saxutils import escape
 from fontTools import subset
@@ -18,13 +25,94 @@ OUT.mkdir(exist_ok=True)
 
 BG, LINE, DIM, MID, INK, RED = "#0f1214", "#252b2f", "#4d5960", "#98a4aa", "#f1f3ee", "#ff4b3e"
 GREEN, BLUE, AMBER, PINK, VIOLET = "#35d07f", "#4d9dff", "#ffb52e", "#ff6ac1", "#a78bfa"
-PROJECT = {"MW32011NCP": RED, "TF3OpenAPI": AMBER, "FUT13Enhanced": GREEN, "OneEncode": BLUE, "VI-MW3-Emotes": PINK}
 CYCLE = [RED, AMBER, GREEN, BLUE, VIOLET, PINK]
-ROW_COLOR = {0: PINK, 5: RED, 6: GREEN, 7: AMBER}
 MONO = "ui-monospace,'Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace"
 
-DUMP = ["OfficialK8", "Reverse Engineer", "Game Developer", "YouTuber", "",
-        "MW3 (2011)", "FIFA 13", "Transport Fever", "", "C++ Rust TS Lua", "Still Patching"]
+USER = "k8se10"
+REPOS = DATA["repos"]
+ORDER = sorted(REPOS, key=lambda n: (-REPOS[n]["rank"], -REPOS[n]["stars"], n.lower()))
+FEATURED = ORDER[:5]
+
+STYLE = ROOT / "tools" / "style.json"
+COLORS = json.loads(STYLE.read_text(encoding="utf-8")) if STYLE.exists() else {}
+taken = set()
+for _n in ORDER:
+    if _n in FEATURED:  # the five in the activity chart must all differ
+        if COLORS.get(_n) not in CYCLE or COLORS[_n] in taken:
+            keep = {COLORS.get(m) for m in FEATURED if m != _n} | taken
+            COLORS[_n] = next(c for c in CYCLE if c not in keep)
+        taken.add(COLORS[_n])
+    elif _n not in COLORS:
+        COLORS[_n] = CYCLE[len(COLORS) % 6]
+STYLE.write_text(json.dumps(COLORS, indent=1) + "\n", encoding="utf-8", newline="\n")
+PROJECT = {n: COLORS[n] for n in FEATURED}
+
+_medium = TTFont(FONTS / "IsothermSans-Medium.ttf")
+_cmap, _hmtx, _upm = _medium.getBestCmap(), _medium["hmtx"], _medium["head"].unitsPerEm
+
+
+def measure(text, size):
+    return sum(_hmtx[_cmap[ord(c)]][0] if ord(c) in _cmap else _upm * 0.6 for c in text) * size / _upm
+
+
+def wrap(text, size, width):
+    lines = [""]
+    for word in re.findall(r"\s*[^\s-]*-+(?=\w)|\s*\S+", text):  # may also break after a hyphen
+        trial = (lines[-1] + word).strip()
+        if measure(trial, size) <= width or not lines[-1]:
+            lines[-1] = trial
+        else:
+            lines.append(word.strip())
+    return lines
+
+
+def fit(text, size, width, most):
+    """Whole sentences if they fit, otherwise as many words as fit and an ellipsis."""
+    good = []
+    parts = re.split(r"(?<=[.!?])\s+", text.strip())
+    for i in range(1, len(parts) + 1):
+        lines = wrap(" ".join(parts[:i]), size, width)
+        if len(lines) > most:
+            break
+        good = lines
+    if good:
+        return good
+    words = parts[0].split()
+    while words:
+        words.pop()
+        lines = wrap(" ".join(words).rstrip(" ,;:-—") + "...", size, width)
+        if len(lines) <= most:
+            return lines
+    return []
+
+
+def short(text, n=16):
+    text = text.encode("ascii", "ignore").decode().strip()
+    return text if len(text) <= n else text[:n-2].rstrip() + ".."
+
+
+def nice(day_):
+    return f"{day_.day} {day_:%b}"
+
+
+HANDLE = (re.search(r"\(([^)]+)\)", DATA["name"]) or [None, DATA["name"]])[1]
+ROLES = [" ".join("YouTuber" if w.lower() == "youtuber" else w[:1].upper() + w[1:] for w in part.split())
+         for part in re.split(r"\s*(?:,|&|\||/|\band\b)\s*", DATA["bio"].strip().rstrip(".")) if part][:3]
+
+
+def dump():
+    langs = ""
+    for n, _ in DATA["languages"]:
+        if len(langs) + len(n) + 1 <= 16:
+            langs = (langs + " " + n).strip()
+    last = "Last push " + nice(datetime.date.fromisoformat(DATA["last_commit"])) if DATA["last_commit"] else ""
+    roles = [short(r) for r in ROLES] + [""] * (3 - len(ROLES))
+    games = [short(n) for n in ORDER[:3]] + [""] * (3 - len(ORDER[:3]))
+    return [short(HANDLE), *roles, "", *games, "", short(langs), last]
+
+
+DUMP = dump()
+ROW_COLOR = {0: PINK, **{5 + i: COLORS[n] for i, n in enumerate(ORDER[:3])}}
 
 K8 = ["................",
       ".##...##..####..",
@@ -106,7 +194,7 @@ def banner():
     lx = ax + len(DUMP[-1]) * 17.4
     b.append(f'<rect class="cur" x="{lx+2:.1f}" y="{y0+rowh*(len(DUMP)-1)+7}" width="14" height="26" fill="{RED}"/>')
     b.append(f'<path d="M{ax-20} {y0}V{h-y0}" stroke="{LINE}" stroke-width="2"/>')
-    (OUT / "banner.svg").write_text(svg(w, h, "OfficialK8: reverse engineer, game developer, YouTuber", css, "".join(b)), encoding="utf-8")
+    (OUT / "banner.svg").write_text(svg(w, h, HANDLE + ": " + ", ".join(ROLES), css, "".join(b)), encoding="utf-8")
 
 
 ICONS = {
@@ -147,7 +235,22 @@ def pixels(rows, x, y, cell, color, flow=False):
                    for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#")
 
 
+ICON_FOR = {"MW32011NCP": "scope", "FUT13Enhanced": "ball", "OneEncode": "fan", "TF3OpenAPI": "train", "VI-MW3-Emotes": "dance"}
+
+
+def pattern(name):
+    """A mirrored pixel mark drawn from the repo's name, for repos without their own icon."""
+    bits = int(hashlib.sha256(name.encode()).hexdigest(), 16)
+    rows = []
+    for r in range(11):
+        half = "".join("#" if bits >> (r * 6 + c) & 1 else "." for c in range(6))
+        rows.append(half + half[4::-1])
+    return rows
+
+
 def icon(name, x, y, cell, color):
+    if name not in ICONS:
+        return f'<g class="i">{pixels(pattern(name), x, y, cell, color, True)}</g>'
     rows = ICONS[name]
     if name == "dance":
         frames = [rows, DANCE2, [r[::-1] for r in rows], DANCE2]
@@ -166,18 +269,41 @@ def icon(name, x, y, cell, color):
     return out
 
 
-def card(file, name, lines, foot, ic, wide=False):
-    color = PROJECT[name]
-    w, h = (1200, 270) if wide else (590, 250)
-    size, body, lead = (56, 26, 38) if wide else (36, 22, 30)
-    cell = 16 if wide else 10
-    pad = 40 if wide else 30
-    n = len(ICONS[ic])
-    css = font_css([("ExtraBold", 800), ("Medium", 500)], name + "".join(lines) + "".join(foot)) + "text{font-family:Iso,system-ui,sans-serif}" + ICON_CSS[ic]
-    ty = 88 if wide else 66
-    b = [f'<text x="{pad}" y="{ty}" fill="{INK}" font-size="{size}" font-weight="800">{escape(name)}</text>']
+def count(n, word):
+    return f"{n:,} {word}" + ("" if n == 1 else "s")
+
+
+def facts(name):
+    r = REPOS[name]
+    out = [", ".join(x for x in (r["language"], "fork" if r["fork"] else "", r["status"]) if x)]
+    if DATA["commits"][name]:
+        out.append(count(DATA["commits"][name], "commit"))
+    if DATA["downloads"][name]:
+        out.append(count(DATA["downloads"][name], "download"))
+    if DATA["releases"][name]:
+        out.append(count(DATA["releases"][name], "release") + (f", latest {r['latest']}" if r["latest"] else ""))
+    if r["stars"]:
+        out.append(count(r["stars"], "star"))
+    out.append(f"Updated {nice(datetime.date.fromisoformat(r['pushed']))}")
+    return [x for x in out if x]
+
+
+def card(name, kind):
+    color = COLORS[name]
+    w, h, size, body, lead, cell, pad, most, first = {
+        "big": (1200, 320, 56, 26, 38, 16, 40, 3, 52),
+        "mid": (590, 290, 36, 21, 28, 10, 30, 5, 40),
+        "small": (590, 220, 30, 20, 26, 7, 28, 3, 36)}[kind]
+    ic = ICON_FOR.get(name, name)
+    n = len(ICONS.get(ic, pattern(name)))
+    lines = fit(REPOS[name]["description"], body, w - 2 * pad - n * cell - 24, most)
+    foot = facts(name)
+    css = (font_css([("ExtraBold", 800), ("Medium", 500)], name + "".join(lines) + "".join(foot))
+           + "text{font-family:Iso,system-ui,sans-serif}" + ICON_CSS.get(ic, ICON_CSS["fan"]))
+    ty = pad + size * 0.86
+    b = [f'<text x="{pad}" y="{ty:.0f}" fill="{INK}" font-size="{size}" font-weight="800">{escape(name)}</text>']
     for i, l in enumerate(lines):
-        b.append(f'<text x="{pad}" y="{ty + (52 if wide else 42) + i*lead}" fill="{MID}" font-size="{body}" font-weight="500">{escape(l)}</text>')
+        b.append(f'<text x="{pad}" y="{ty + first + i*lead:.0f}" fill="{MID}" font-size="{body}" font-weight="500">{escape(l)}</text>')
     turn = 3 * len(foot)
     if len(foot) > 1:
         share = 100 / len(foot)
@@ -185,12 +311,12 @@ def card(file, name, lines, foot, ic, wide=False):
                 f"3%,{share-3:.0f}%{{opacity:1;transform:none}}{share:.0f}%,100%{{opacity:0;transform:translateY(-10px)}}}}")
     for i, l in enumerate(foot):
         cls = f' class="r r{i}" style="animation-delay:{i*3}s"' if len(foot) > 1 else ""
-        b.append(f'<text{cls} x="{pad}" y="{h-pad+4}" fill="{color}" font-size="{body-3}" font-weight="500">{escape(l)}</text>')
+        b.append(f'<text{cls} x="{pad}" y="{h-pad+4}" fill="{color}" font-size="{max(body-3, 19)}" font-weight="500">{escape(l)}</text>')
     css += STILL
-    iy = (h - n * cell) / 2 if wide else pad
+    iy = (h - n * cell) / 2 if kind == "big" else pad
     b.append(icon(ic, w - pad - n * cell, iy, cell, color))
-    b.append(f'<rect x="{pad}" y="0" width="{120 if wide else 70}" height="6" fill="{color}"/>')
-    (OUT / file).write_text(svg(w, h, name, css, "".join(b)), encoding="utf-8")
+    b.append(f'<rect x="{pad}" y="0" width="{120 if kind == "big" else 70}" height="6" fill="{color}"/>')
+    (OUT / f"repo-{name}.svg").write_text(svg(w, h, name, css, "".join(b)), encoding="utf-8")
 
 
 FACE = "text{font-family:Iso,system-ui,sans-serif;font-weight:500}.x{font-weight:800}"
@@ -221,7 +347,7 @@ def activity():
     label = f"{peak} on {days[pk][0].day} {days[pk][0]:%B}" if pk is not None else ""
     axis = [start + datetime.timedelta(i) for i in range(slots)]
     months = [(i, f"{a:%b}") for i, a in enumerate(axis) if a.day == 1 and i < slots - 8]
-    legend = [(n, c) for n, c in PROJECT.items()] + [("Other", VIOLET)]
+    legend = [(n, c) for n, c in PROJECT.items()] + [("Other", MID)]
     css = fonts(big + sub + note + label + "".join(m for _, m in months) + "".join(n for n, _ in legend))
     css += (f".b{{transform-origin:0 {base}px;animation:grow .7s cubic-bezier(.2,.8,.2,1) backwards}}@keyframes grow{{from{{transform:scaleY(0)}}}}"
             ".k{animation:show .4s 2.6s backwards}@keyframes show{from{opacity:0}}"
@@ -234,7 +360,7 @@ def activity():
         x = pad + i * step
         if n:
             bh = max(3, n / peak * tall)
-            b.append(f'<rect class="b" style="animation-delay:{0.2+i*2/len(days):.2f}s" x="{x:.1f}" y="{base-bh:.1f}" width="{max(step-1.4, 1.5):.1f}" height="{bh:.1f}" rx="1" fill="{PROJECT.get(p, VIOLET)}"/>')
+            b.append(f'<rect class="b" style="animation-delay:{0.2+i*2/len(days):.2f}s" x="{x:.1f}" y="{base-bh:.1f}" width="{max(step-1.4, 1.5):.1f}" height="{bh:.1f}" rx="1" fill="{PROJECT.get(p, MID)}"/>')
     if pk is not None:
         right = pk < slots * 0.75
         b.append(f'<text class="k" x="{pad+pk*step+(step+8 if right else -8):.1f}" y="{base-tall+18}" text-anchor="{"start" if right else "end"}" fill="{INK}" font-size="23">{label}</text>')
@@ -243,7 +369,7 @@ def activity():
     x = pad
     for n, c in legend:
         b.append(f'<rect x="{x}" y="{h-46}" width="16" height="16" rx="3" fill="{c}"/><text x="{x+24}" y="{h-31}" fill="{INK}" font-size="20">{escape(n)}</text>')
-        x += 24 + len(n) * 11.4 + 40
+        x += 24 + measure(n, 20) + 32
     b.append(f'<rect class="w" x="{pad}" y="{base-tall}" width="2" height="{tall}" fill="{INK}" opacity="0"/>')
     (OUT / "activity.svg").write_text(svg(w, h, f"{big} {sub}", css, "".join(b)), encoding="utf-8")
 
@@ -251,13 +377,20 @@ def activity():
 def flexes():
     counts = [n for _, n, _ in DATA["days"]]
     week = max(sum(counts[i:i+7]) for i in range(len(counts) - 6))
+    streak = run = 0
+    for n in counts:
+        run = run + 1 if n else 0
+        streak = max(streak, run)
     tiles = [(sum(DATA["commits"].values()), f"commits in {sum(1 for v in DATA['commits'].values() if v)} public repos", RED),
              (sum(DATA["downloads"].values()), "release downloads", AMBER),
              (sum(DATA["releases"].values()), "releases shipped", GREEN),
              (week, "contributions in my best week", BLUE),
              (max(counts), "contributions in one day", VIOLET),
-             (sum(n >= 100 for n in counts), "days with 100+ contributions", PINK)]
-    w, h, tw, th, gap = 1200, 420, 386, 200, 21
+             (sum(n >= 100 for n in counts), "days with 100+ contributions", PINK),
+             (streak, "days in my longest streak", GREEN),
+             (sum(v >= 0.001 for _, v in DATA["languages"]), "languages used", PINK),
+             (sum(r["stars"] for r in REPOS.values()), "stars earned", RED)]
+    w, h, tw, th, gap = 1200, 640, 386, 200, 21
     size, adv, line = 84, 53, 96
     css = fonts("0123456789," + "".join(t for _, t, _ in tiles)) + ".n{animation:roll 1.8s cubic-bezier(.15,.8,.2,1) backwards}@keyframes roll{from{transform:translateY(0)}}" + STILL
     b = []
@@ -309,19 +442,60 @@ def languages():
     (OUT / "languages.svg").write_text(svg(w, h, head, css, "".join(b)), encoding="utf-8")
 
 
-def made(name):
-    return f"{DATA['commits'][name]:,} commits"
+LOGOS = {"C++": "cplusplus", "C#": "dotnet", "ffmpeg": "ffmpeg", "vulkan": "vulkan", "nodejs": "nodedotjs",
+         "dotnet": "dotnet", "obs": "obsstudio", "godot": "godotengine"}
+TOPICS = {"ffmpeg": "FFmpeg", "vulkan": "Vulkan", "nodejs": "Node.js", "dotnet": ".NET", "obs": "OBS", "react": "React",
+          "docker": "Docker", "opengl": "OpenGL", "unity": "Unity", "godot": "Godot", "electron": "Electron", "tauri": "Tauri",
+          "linux": "Linux", "android": "Android"}
+KOFI = "https://ko-fi.com/officialk8"
 
 
+def shield(label, logo, back, fore):
+    text = quote(label.replace("-", "--").replace("_", "__"), safe="")
+    return (f'<img src="https://img.shields.io/badge/{text}-{back.strip("#")}?style=for-the-badge&logo={quote(logo)}'
+            f'&logoColor={fore.strip("#")}" alt="{html.escape(label)}">')
+
+
+def readme():
+    def full(name, alt):
+        return f'<p align="center"><img src="assets/{name}.svg" width="100%" alt="{html.escape(alt)}"></p>'
+
+    def link(name, width):
+        alt = html.escape(f"{name}: {REPOS[name]['description']}".rstrip(": "))
+        return f'<a href="https://github.com/{USER}/{quote(name)}"><img src="assets/repo-{quote(name)}.svg" width="{width}" alt="{alt}"></a>'
+
+    parts = ["<!-- Written by tools/build.py every hour. Edits made here are overwritten. -->",
+             full("banner", f"A hex dump whose patched bytes spell K8. Decoded, it reads: {HANDLE}, {', '.join(ROLES)}."),
+             full("flexes", "Live totals: commits, downloads, releases, best days and stars"),
+             full("activity", "Public GitHub contributions per day since July, coloured by project")]
+    if ORDER:
+        parts.append(f'<p align="center">\n{link(ORDER[0], "100%")}\n</p>')
+    for i in range(1, len(ORDER), 2):
+        parts.append('<p align="center">\n' + "\n".join(link(n, "49%") for n in ORDER[i:i+2]) + "\n</p>")
+    parts.append(full("languages", "Languages used across my public projects"))
+    tools = [(n, LOGOS.get(n, n.lower())) for n, _ in DATA["languages"][:6]]
+    tagged = {x for r in REPOS.values() for x in r["topics"]}
+    tools += [(TOPICS[x], LOGOS.get(x, x)) for x in TOPICS if x in tagged]
+    parts.append('<p align="center">\n' + "\n".join(shield(n, l, BG, CYCLE[i % 6]) for i, (n, l) in enumerate(tools)) + "\n</p>")
+    buttons = []
+    for i, (provider, url) in enumerate(DATA["socials"]):
+        if not url.startswith("https://"):
+            continue
+        label = url.rstrip("/").split("/")[-1]
+        logo = "youtubemusic" if provider == "youtube" and "music" in label.lower() else provider
+        buttons.append(f'<a href="{html.escape(url)}">{shield(label, logo, [RED, VIOLET, BLUE, GREEN, PINK][i % 5], BG)}</a>')
+    buttons.append(f'<a href="{KOFI}">{shield("Support on Ko-fi", "kofi", AMBER, BG)}</a>')
+    parts.append('<p align="center">\n' + "\n".join(buttons) + "\n</p>")
+    (ROOT / "README.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8", newline="\n")
+
+
+for old in OUT.glob("*.svg"):
+    old.unlink()
 banner()
 flexes()
 activity()
 languages()
-card("ncp.svg", "MW32011NCP",
-     ["Native patches for Modern Warfare 3 (2011). Controller support,", "Vulkan and DLSS, netcode security fixes and a plugin API."],
-     ["DLSS in a 2011 game", f"{DATA['downloads']['MW32011NCP']:,} downloads", made("MW32011NCP"), f"{DATA['releases']['MW32011NCP']} releases"], "scope", wide=True)
-card("fut13.svg", "FUT13Enhanced", ["FIFA 13 Ultimate Team, revived", "after EA shut it down. A local", "server stands in for EA's."], ["Rust, pre-alpha", made("FUT13Enhanced")], "ball")
-card("oneencode.svg", "OneEncode", ["Decode a stream once, send it", "to every platform, and rerun", "old streams while you're away."], ["TypeScript, beta", made("OneEncode")], "fan")
-card("tf3.svg", "TF3OpenAPI", ["An expansion for Transport", "Fever 3, built inside the", "game's own process."], ["C++ and Lua, pre-release", made("TF3OpenAPI")], "train")
-card("emotes.svg", "VI-MW3-Emotes", ["Fortnite-style emotes for GTA VI", "and MW3. Nearby soldiers put", "their guns down and dance."], ["C++, maintained fork", "1,200+ emotes for a 2011 game"], "dance")
-print({p.name: p.stat().st_size for p in OUT.glob("*.svg")})
+for i, name in enumerate(ORDER):
+    card(name, "big" if i == 0 else "mid" if i < 5 else "small")
+readme()
+print(len(ORDER), "repos:", ", ".join(ORDER))

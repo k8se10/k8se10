@@ -1828,15 +1828,175 @@
   ],
   [
    "2026-12-21",
-   5,
-   "VI-MW3-Emotes"
+   15,
+   "BorderlessComputing"
   ]
  ],
+ "name": "Kye Savage (OfficialK8)",
+ "bio": "Youtuber, Reverse Engineer and Game Developer.",
+ "socials": [
+  [
+   "youtube",
+   "https://www.youtube.com/@officialk8yt"
+  ],
+  [
+   "youtube",
+   "https://www.youtube.com/@officialk8music"
+  ]
+ ],
+ "last_commit": "2026-12-21",
+ "repos": {
+  "BorderlessComputing": {
+   "description": "One mouse and keyboard across all your PCs, on any network. A modern fork of Mouse Without Borders.",
+   "language": "C#",
+   "topics": [
+    "dotnet",
+    "kvm",
+    "mouse-without-borders",
+    "peer-to-peer",
+    "windows"
+   ],
+   "stars": 0,
+   "fork": false,
+   "pushed": "2026-12-21",
+   "status": "",
+   "latest": "v0.5.2-beta",
+   "rank": 9.0
+  },
+  "chatgpt-archiver": {
+   "description": "Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy \u2014 reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page.",
+   "language": "Python",
+   "topics": [],
+   "stars": 1,
+   "fork": false,
+   "pushed": "2026-12-10",
+   "status": "",
+   "latest": "v0.3.2",
+   "rank": 6.32
+  },
+  "FUT13Enhanced": {
+   "description": "FIFA 13 Ultimate Team Revival Project, With future game expansion.",
+   "language": "Rust",
+   "topics": [],
+   "stars": 1,
+   "fork": false,
+   "pushed": "2026-12-14",
+   "status": "pre-alpha",
+   "latest": "",
+   "rank": 120.26
+  },
+  "isotherm-sans": {
+   "description": "Open-source geometric sans-serif, modernized from Manrope (OFL) with raised x-height, chamfered corners, and a full weight/width family.",
+   "language": "Python",
+   "topics": [],
+   "stars": 2,
+   "fork": false,
+   "pushed": "2026-12-10",
+   "status": "",
+   "latest": "v0.5",
+   "rank": 6.11
+  },
+  "md-plus-plus": {
+   "description": "A native Windows Markdown editor and viewer, in the spirit of Notepad++ \u2014 built specifically around Markdown.",
+   "language": "CMake",
+   "topics": [],
+   "stars": 1,
+   "fork": false,
+   "pushed": "2026-12-10",
+   "status": "",
+   "latest": "",
+   "rank": 1.29
+  },
+  "MW32011DXVK": {
+   "description": "Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine",
+   "language": "C++",
+   "topics": [],
+   "stars": 0,
+   "fork": true,
+   "pushed": "2026-12-08",
+   "status": "",
+   "latest": "",
+   "rank": 6.04
+  },
+  "MW32011NCP": {
+   "description": "Native Community Patches for Call of Duty: Modern Warfare 3 (2011) \u2014 real controller support, visual/QoL enhancements, and netcode security fixes, all native reverse-engineered, not emulated.",
+   "language": "C++",
+   "topics": [],
+   "stars": 17,
+   "fork": false,
+   "pushed": "2026-12-21",
+   "status": "",
+   "latest": "v0.0.6-x64",
+   "rank": 1032.16
+  },
+  "OneEncode": {
+   "description": "Local one-encode-to-many-transcode restreaming pipeline for Windows \u2014 decode a 2K+ source once, fan out to destination-tuned renditions with per-leg failure isolation.",
+   "language": "TypeScript",
+   "topics": [
+    "ffmpeg",
+    "livestreaming",
+    "mediamtx",
+    "nodejs",
+    "nvenc",
+    "obs",
+    "restreaming",
+    "transcoding",
+    "typescript",
+    "windows"
+   ],
+   "stars": 1,
+   "fork": false,
+   "pushed": "2026-12-14",
+   "status": "",
+   "latest": "v0.3.2",
+   "rank": 55.09
+  },
+  "OpenNR": {
+   "description": "Open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, any GPU. Design stage.",
+   "language": null,
+   "topics": [],
+   "stars": 1,
+   "fork": false,
+   "pushed": "2026-12-12",
+   "status": "design stage",
+   "latest": "",
+   "rank": 2.8
+  },
+  "TF3OpenAPI": {
+   "description": "An open native modding platform for Transport Fever 3, growing out of a set of performance fixes. Unofficial, free.",
+   "language": "C++",
+   "topics": [
+    "modding",
+    "reverse-engineering",
+    "transport-fever-3",
+    "vulkan"
+   ],
+   "stars": 2,
+   "fork": false,
+   "pushed": "2026-12-11",
+   "status": "in development",
+   "latest": "",
+   "rank": 270.39
+  },
+  "VI-MW3-Emotes": {
+   "description": "Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011). A maintained fork of VI Emotes; the MW3 version is a plugin for NCP.",
+   "language": "C++",
+   "topics": [],
+   "stars": 0,
+   "fork": true,
+   "pushed": "2026-12-21",
+   "status": "",
+   "latest": "",
+   "rank": 35.74
+  }
+ },
  "commits": {
+  "BorderlessComputing": 9,
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
   "md-plus-plus": 2,
+  "MW32011DXVK": 8,
   "MW32011NCP": 1882,
   "OneEncode": 89,
   "OpenNR": 3,
@@ -1844,10 +2004,12 @@
   "VI-MW3-Emotes": 36
  },
  "downloads": {
+  "BorderlessComputing": 14,
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 0,
   "isotherm-sans": 29,
   "md-plus-plus": 0,
+  "MW32011DXVK": 0,
   "MW32011NCP": 1162,
   "OneEncode": 7,
   "OpenNR": 0,
@@ -1855,10 +2017,12 @@
   "VI-MW3-Emotes": 0
  },
  "releases": {
+  "BorderlessComputing": 3,
   "chatgpt-archiver": 4,
   "FUT13Enhanced": 0,
   "isotherm-sans": 1,
   "md-plus-plus": 0,
+  "MW32011DXVK": 0,
   "MW32011NCP": 21,
   "OneEncode": 4,
   "OpenNR": 0,
@@ -1868,70 +2032,78 @@
  "languages": [
   [
    "C++",
-   0.3131
+   0.3481
   ],
   [
    "Python",
-   0.2808
+   0.2255
+  ],
+  [
+   "C#",
+   0.0974
   ],
   [
    "TypeScript",
-   0.1096
+   0.0893
   ],
   [
    "Rust",
-   0.0936
+   0.0748
   ],
   [
    "CMake",
-   0.0629
+   0.0503
   ],
   [
    "Lua",
-   0.054
+   0.0432
   ],
   [
    "Luau",
-   0.0332
+   0.0265
   ],
   [
    "C",
-   0.0307
+   0.0252
   ],
   [
    "JavaScript",
-   0.0069
+   0.0055
   ],
   [
    "HTML",
-   0.0036
-  ],
-  [
-   "Java",
-   0.0034
+   0.0029
   ],
   [
    "PowerShell",
-   0.0032
+   0.0027
+  ],
+  [
+   "Java",
+   0.0027
   ],
   [
    "CSS",
-   0.0032
+   0.0025
   ],
   [
    "GLSL",
-   0.0006
-  ],
-  [
-   "HLSL",
-   0.0005
-  ],
-  [
-   "Batchfile",
-   0.0004
+   0.0017
   ],
   [
    "Meson",
+   0.0004
+  ],
+  [
+   "HLSL",
+   0.0004
+  ],
+  [
+   "Batchfile",
+   0.0003
+  ],
+  [
+   "Shell",
    0.0001
   ],
   [
@@ -1944,10 +2116,6 @@
   ],
   [
    "GSC",
-   0.0001
-  ],
-  [
-   "Shell",
    0.0001
   ],
   [

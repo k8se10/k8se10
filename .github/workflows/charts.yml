@@ -28,7 +28,7 @@ jobs:
       - run: python tools/build.py
       - name: Commit if anything changed
         run: |
-          git add assets tools/data.json tools/downloads.json
+          git add -A assets README.md tools/data.json tools/downloads.json tools/style.json
           git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update charts"
           git push
