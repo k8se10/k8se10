@@ -1,0 +1,70 @@
+"""Collects public GitHub numbers into tools/data.json. Standard library only.
+
+Everything here is what a logged-out visitor can see. If any request fails or looks
+wrong the script stops, so the last good charts stay up.
+"""
+import collections, datetime, json, os, re, urllib.request
+from pathlib import Path
+
+USER = "k8se10"
+FORKS = {"VI-MW3-Emotes"}  # forks that count as own projects
+OUT = Path(__file__).with_name("data.json")
+
+
+def get(url):
+    head = {"User-Agent": "profile-charts"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        head["Authorization"] = f"Bearer {token}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=head), timeout=30) as r:
+        return r.read().decode(), r.headers.get("Link") or ""
+
+
+def pages(path):
+    url, out = f"https://api.github.com/{path}", []
+    while url:
+        body, link = get(url)
+        out += json.loads(body)
+        nxt = re.search(r'<([^>]+)>; rel="next"', link)
+        url = nxt and nxt[1]
+    return out
+
+
+html, _ = get(f"https://github.com/users/{USER}/contributions")
+tips = {i: 0 if t.startswith("No ") else int(re.match(r"[\d,]+", t)[0].replace(",", ""))
+        for i, t in re.findall(r'<tool-tip[^>]*\bfor="(contribution-day[^"]+)"[^>]*>\s*([^<]+)<', html)}
+days = {}
+for tag in re.findall(r"<td[^>]*data-date=[^>]*>", html):
+    days[re.search(r'data-date="([^"]+)"', tag)[1]] = tips[re.search(r'\bid="([^"]+)"', tag)[1]]
+if len(days) < 360 or not any(days.values()):
+    raise SystemExit(f"contribution calendar looks wrong ({len(days)} days), keeping the old charts")
+
+repos = [r for r in pages(f"users/{USER}/repos?per_page=100")
+         if (not r["fork"] or r["name"] in FORKS) and r["name"].lower() != USER]
+commits, per_day, langs = {}, collections.defaultdict(collections.Counter), collections.Counter()
+downloads, releases = {}, {}
+for r in repos:
+    n = r["name"]
+    if r["size"]:
+        dates = [c["commit"]["author"]["date"][:10] for c in pages(f"repos/{USER}/{n}/commits?author={USER}&per_page=100")]
+    else:
+        dates = []
+    commits[n] = len(dates)
+    for d in dates:
+        per_day[d][n] += 1
+    rel = pages(f"repos/{USER}/{n}/releases?per_page=100")
+    releases[n] = len(rel)
+    downloads[n] = sum(a["download_count"] for x in rel for a in x["assets"])
+    size = json.loads(get(f"https://api.github.com/repos/{USER}/{n}/languages")[0])
+    for k, v in size.items():
+        langs[k] += v / sum(size.values())
+
+total = sum(langs.values())
+order = sorted(days)
+OUT.write_text(json.dumps({
+    "as_of": order[-1],
+    "days": [[d, days[d], per_day[d].most_common(1)[0][0] if per_day.get(d) else None] for d in order],
+    "commits": commits, "downloads": downloads, "releases": releases,
+    "languages": [[k, round(v / total, 4)] for k, v in langs.most_common()],
+}, indent=1), encoding="utf-8")
+print(order[-1], sum(days.values()), "contributions,", sum(commits.values()), "commits,", sum(downloads.values()), "downloads")
