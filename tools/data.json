@@ -1852,7 +1852,7 @@
  "last_commit": "2026-12-21",
  "repos": {
   "BorderlessComputing": {
-   "description": "One mouse and keyboard across all your PCs, on any network. A modern fork of Mouse Without Borders.",
+   "description": "One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders.",
    "language": "C#",
    "topics": [
     "dotnet",

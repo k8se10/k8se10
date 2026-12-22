@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/repo-BorderlessComputing.svg" width="49%" alt="BorderlessComputing: One mouse and keyboard across all your PCs, on any network. A modern fork of Mouse Without Borders."></a>
+<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/repo-BorderlessComputing.svg" width="49%" alt="BorderlessComputing: One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders."></a>
 <a href="https://github.com/k8se10/chatgpt-archiver"><img src="assets/repo-chatgpt-archiver.svg" width="49%" alt="chatgpt-archiver: Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy — reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page."></a>
 </p>
 
