@@ -22,17 +22,17 @@
 
 <p align="center">
 <a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011). A maintained fork of VI Emotes; the MW3 version is a plugin for NCP."></a>
-<a href="https://github.com/k8se10/chatgpt-archiver"><img src="assets/repo-chatgpt-archiver.svg" width="49%" alt="chatgpt-archiver: Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy — reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page."></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/k8se10/isotherm-sans"><img src="assets/repo-isotherm-sans.svg" width="49%" alt="isotherm-sans: Open-source geometric sans-serif, modernized from Manrope (OFL) with raised x-height, chamfered corners, and a full weight/width family."></a>
-<a href="https://github.com/k8se10/MW32011DXVK"><img src="assets/repo-MW32011DXVK.svg" width="49%" alt="MW32011DXVK: Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine"></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/k8se10/OpenNR"><img src="assets/repo-OpenNR.svg" width="49%" alt="OpenNR: Open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, any GPU. Design stage."></a>
 <a href="https://github.com/k8se10/md-plus-plus"><img src="assets/repo-md-plus-plus.svg" width="49%" alt="md-plus-plus: A native Windows Markdown editor and viewer, in the spirit of Notepad++ — built specifically around Markdown."></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/k8se10/chatgpt-archiver"><img src="assets/repo-chatgpt-archiver.svg" width="49%" alt="chatgpt-archiver: Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy — reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page."></a>
+<a href="https://github.com/k8se10/isotherm-sans"><img src="assets/repo-isotherm-sans.svg" width="49%" alt="isotherm-sans: Open-source geometric sans-serif, modernized from Manrope (OFL) with raised x-height, chamfered corners, and a full weight/width family."></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/k8se10/MW32011DXVK"><img src="assets/repo-MW32011DXVK.svg" width="49%" alt="MW32011DXVK: Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine"></a>
+<a href="https://github.com/k8se10/OpenNR"><img src="assets/repo-OpenNR.svg" width="49%" alt="OpenNR: Open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, any GPU. Design stage."></a>
 </p>
 
 <p align="center"><img src="assets/languages.svg" width="100%" alt="Languages used across my public projects"></p>
@@ -43,7 +43,7 @@
 <img src="https://img.shields.io/badge/C%23-0f1214?style=for-the-badge&logo=dotnet&logoColor=35d07f" alt="C#">
 <img src="https://img.shields.io/badge/TypeScript-0f1214?style=for-the-badge&logo=typescript&logoColor=4d9dff" alt="TypeScript">
 <img src="https://img.shields.io/badge/Rust-0f1214?style=for-the-badge&logo=rust&logoColor=a78bfa" alt="Rust">
-<img src="https://img.shields.io/badge/CMake-0f1214?style=for-the-badge&logo=cmake&logoColor=ff6ac1" alt="CMake">
+<img src="https://img.shields.io/badge/Lua-0f1214?style=for-the-badge&logo=lua&logoColor=ff6ac1" alt="Lua">
 <img src="https://img.shields.io/badge/FFmpeg-0f1214?style=for-the-badge&logo=ffmpeg&logoColor=ff4b3e" alt="FFmpeg">
 <img src="https://img.shields.io/badge/Vulkan-0f1214?style=for-the-badge&logo=vulkan&logoColor=ffb52e" alt="Vulkan">
 <img src="https://img.shields.io/badge/Node.js-0f1214?style=for-the-badge&logo=nodedotjs&logoColor=35d07f" alt="Node.js">

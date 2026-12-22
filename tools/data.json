@@ -1833,7 +1833,7 @@
   ],
   [
    "2026-12-22",
-   35,
+   45,
    "BorderlessComputing"
   ]
  ],
@@ -1903,14 +1903,14 @@
   },
   "md-plus-plus": {
    "description": "A native Windows Markdown editor and viewer, in the spirit of Notepad++ \u2014 built specifically around Markdown.",
-   "language": "CMake",
+   "language": "C++",
    "topics": [],
    "stars": 1,
    "fork": false,
-   "pushed": "2026-12-10",
+   "pushed": "2026-12-22",
    "status": "",
    "latest": "",
-   "rank": 1.28
+   "rank": 11.28
   },
   "MW32011DXVK": {
    "description": "Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine",
@@ -2000,7 +2000,7 @@
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
-  "md-plus-plus": 2,
+  "md-plus-plus": 12,
   "MW32011DXVK": 8,
   "MW32011NCP": 1882,
   "OneEncode": 89,
@@ -2015,7 +2015,7 @@
   "isotherm-sans": 30,
   "md-plus-plus": 0,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1173,
+  "MW32011NCP": 1174,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2037,11 +2037,11 @@
  "languages": [
   [
    "C++",
-   0.348
+   0.3793
   ],
   [
    "Python",
-   0.2255
+   0.2307
   ],
   [
    "C#",
@@ -2056,10 +2056,6 @@
    0.0748
   ],
   [
-   "CMake",
-   0.0503
-  ],
-  [
    "Lua",
    0.0432
   ],
@@ -2072,15 +2068,19 @@
    0.0252
   ],
   [
+   "HTML",
+   0.0097
+  ],
+  [
+   "CMake",
+   0.0067
+  ],
+  [
    "JavaScript",
-   0.0055
+   0.0058
   ],
   [
    "PowerShell",
-   0.0029
-  ],
-  [
-   "HTML",
    0.0029
   ],
   [
