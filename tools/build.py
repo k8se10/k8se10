@@ -208,9 +208,192 @@ ICONS = {
               ".#.#####.#.", ".#########.", "..#######..", "..#.....#..", ".#.......#."],
     "dance": ["....###...#", "....###..##", "....###.##.", ".....####..", "..#####....", ".##.###....",
               "##..###....", ".#..####...", "...##..##..", "..##....##.", ".##.....##."],
+    # Digits are layers that move on their own; ICON_CSS says how.
+    "screens": [".............",
+              ".............",
+              "######.######",
+              "#1...#.#....#",
+              "#11..#.#....#",
+              "#111.#.#....#",
+              "#1...#.#....#",
+              "######.######",
+              "..##.....##..",
+              ".####...####.",
+              ".............",
+              ".............",
+              "............."],
+    "archive": ["...1111111...",
+              "..111111111..",
+              "..11.1.1.11..",
+              "..111111111..",
+              "...1111111...",
+              "....11.......",
+              "....1........",
+              ".............",
+              "##.........##",
+              "##.........##",
+              "##.........##",
+              "#############",
+              "#############"],
+    "glyph": [".....###.....",
+              ".....###.....",
+              "....#####....",
+              "....##.##....",
+              "...##...##...",
+              "...##...##...",
+              "..##.....##..",
+              "..#########..",
+              "..#########..",
+              ".##.......##.",
+              ".##.......##.",
+              "##.........##",
+              "##.........##"],
+    "cube": ["......#......",
+              "....##1##....",
+              "..##11111##..",
+              "##111111111##",
+              "#2##11111##3#",
+              "#222##1##333#",
+              "#22222#33333#",
+              "#22222#33333#",
+              "#22222#33333#",
+              "##2222#3333##",
+              "..##22#33##..",
+              "....#####....",
+              "......#......"],
+    "neural": ["###..###.....",
+              "###11###.....",
+              "###..###1....",
+              "...1....1....",
+              "....1....1...",
+              ".....###..###",
+              ".....###11###",
+              ".....###..###",
+              "....1....1...",
+              "...1....1....",
+              "###..###1....",
+              "###11###.....",
+              "###..###....."],
+    "markdown": [".............",
+              ".............",
+              ".............",
+              "##...##...1..",
+              "###.###...1..",
+              "#######...1..",
+              "##.#.##...1..",
+              "##...##.11111",
+              "##...##..111.",
+              "##...##...1..",
+              ".............",
+              ".............",
+              "............."],
+    "gamepad": [".............",
+              ".............",
+              "..###...###..",
+              ".###########.",
+              "###.#####.###",
+              "##...###.#.##",
+              "###.#####.###",
+              "#############",
+              "####.....####",
+              "###.......###",
+              ".#.........#.",
+              ".............",
+              "............."],
+    "terminal": [".............",
+              "#############",
+              "#############",
+              "#...........#",
+              "#.#.........#",
+              "#..#........#",
+              "#...#.......#",
+              "#..#........#",
+              "#.#..1111...#",
+              "#...........#",
+              "#...........#",
+              "#############",
+              "............."],
+    "globe": ["....#####....",
+              "..##..#..##..",
+              ".#...###...#.",
+              ".#..#.#.#..#.",
+              "#...#.#.#...#",
+              "#...#.#.#...#",
+              "#############",
+              "#...#.#.#...#",
+              "#...#.#.#...#",
+              ".#..#.#.#..#.",
+              ".#...###...#.",
+              "..##..#..##..",
+              "....#####...."],
+    "robot": ["......#......",
+              "......#......",
+              "..#########..",
+              "..#.......#..",
+              "..#.1...1.#..",
+              "###.1...1.###",
+              "###.......###",
+              "..#..###..#..",
+              "..#.......#..",
+              "..#########..",
+              "....#...#....",
+              "..#########..",
+              "............."],
+    "phone": ["...#######...",
+              "...#..#..#...",
+              "...#######...",
+              "...#.....#...",
+              "...#.111.#...",
+              "...#.111.#...",
+              "...#.....#...",
+              "...#.111.#...",
+              "...#.....#...",
+              "...#.....#...",
+              "...#######...",
+              "...###.###...",
+              "...#######..."],
+    "music": ["....########.",
+              "....########.",
+              "....#......#.",
+              "....#......#.",
+              "....#......#.",
+              "....#......#.",
+              "....#......#.",
+              "....#......#.",
+              "..###....###.",
+              ".####...####.",
+              ".####...####.",
+              "..##.....##..",
+              "............."],
 }
 
 
+THIN_A = ["......#......",
+              "......#......",
+              ".....#.#.....",
+              ".....#.#.....",
+              "....#...#....",
+              "....#...#....",
+              "...#.....#...",
+              "...#######...",
+              "..#.......#..",
+              "..#.......#..",
+              ".#.........#.",
+              ".#.........#.",
+              "#...........#"]
+BOLD_A = ["....#####....",
+              "....#####....",
+              "...#######...",
+              "...###.###...",
+              "..####.####..",
+              "..###...###..",
+              "..###...###..",
+              ".###########.",
+              ".###########.",
+              ".###########.",
+              "####.....####",
+              "####.....####",
+              "####.....####"]
 DANCE2 = ["#...###...#", "##..###..##", ".##.###.##.", "..#######..", "....###....", "....###....",
           "...#####...", "..##...##..", ".##.....##.", "..##...##..", "...#...#..."]
 
@@ -225,17 +408,42 @@ ICON_CSS = {
              ".rail{animation:rail .8s linear infinite}@keyframes rail{to{transform:translateX(-30px)}}",
     "dance": ".d1{animation:d 1.6s steps(1,end) infinite}.d2,.d3,.d4{opacity:0;animation:d 1.6s steps(1,end) infinite}"
              ".d2{animation-delay:.4s}.d3{animation-delay:.8s}.d4{animation-delay:1.2s}@keyframes d{0%{opacity:1}25%{opacity:0}}",
+    # --c is the size of one pixel cell
+    "screens": ".l1{fill:#f1f3ee;animation:hop 4s ease-in-out infinite}@keyframes hop{0%,20%,100%{transform:none}50%,70%{transform:translateX(calc(var(--c)*7))}}",
+    "archive": ".l1{animation:drop 3s ease-in infinite}@keyframes drop{0%{opacity:0;transform:translateY(calc(var(--c)*-1))}15%,45%{opacity:1;transform:none}75%{opacity:1;transform:translateY(calc(var(--c)*4))}85%,100%{opacity:0;transform:translateY(calc(var(--c)*4))}}",
+    "cube": ".l1,.l2,.l3{opacity:.15;animation:face 3s infinite}.l2{animation-delay:1s}.l3{animation-delay:2s}@keyframes face{0%,60%,100%{opacity:.15}20%{opacity:.75}}",
+    "markdown": ".l1{animation:dip 1.4s ease-in-out infinite}@keyframes dip{0%,100%{transform:translateY(calc(var(--c)*-1))}50%{transform:translateY(var(--c))}}",
+    "terminal": ".l1{animation:blink 1.1s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}",
+    "robot": ".l1{animation:blink 3s steps(1,end) infinite}@keyframes blink{0%{opacity:1}90%{opacity:0}96%{opacity:1}}",
+    "neural": ".l1{animation:fire 1.6s ease-in-out infinite}@keyframes fire{0%,100%{opacity:.2}50%{opacity:1}}",
+    "phone": ".l1{animation:ping 1.8s infinite}@keyframes ping{0%,100%{opacity:.3}50%{opacity:1}}",
+    "gamepad": ".i{animation:rumble 2.4s steps(1,end) infinite}@keyframes rumble{0%,20%{transform:none}5%,15%{transform:translateX(3px)}10%{transform:translateX(-3px)}}",
+    "music": ".i{animation:beat 1s ease-in-out infinite}@keyframes beat{50%{transform:translateY(-4px)}}",
 }
+ICON_CSS["glyph"] = ICON_CSS["dance"]
 STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
-def pixels(rows, x, y, cell, color, flow=False):
+def pixels(rows, x, y, cell, color, flow=False, mark="#"):
     return "".join(f'<rect x="{x+c*cell}" y="{y+r*cell}" width="{cell-2}" height="{cell-2}" rx="1.5" fill="{color}"'
                    + (f' style="animation-delay:{c*0.1:.1f}s"' if flow else "") + "/>"
-                   for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#")
+                   for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == mark)
 
 
-ICON_FOR = {"MW32011NCP": "scope", "FUT13Enhanced": "ball", "OneEncode": "fan", "TF3OpenAPI": "train", "VI-MW3-Emotes": "dance"}
+# tools/icons.json says which icon each repo has. A new repo gets the first unused one whose
+# words match its name, topics or description, and keeps it. No match means a pixel pattern.
+ICON_WORDS = [("robot", "bot|ai|agent|llm|assistant"), ("phone", "android|ios|mobile|phone|apk"),
+              ("music", "music|audio|sound|song|midi|spotify"), ("gamepad", "game|games|mod|mods|modding|controller|roblox|godot|unity|emulator"),
+              ("globe", "web|website|browser|http|network|server|proxy"), ("terminal", "cli|terminal|shell|script|tool|tools|windows|linux|automation")]
+ICON_FILE = ROOT / "tools" / "icons.json"
+ICON_FOR = json.loads(ICON_FILE.read_text(encoding="utf-8")) if ICON_FILE.exists() else {}
+for _n in ORDER:
+    if _n not in ICON_FOR:
+        about = " ".join([_n, REPOS[_n]["description"], *REPOS[_n]["topics"]]).lower()
+        found = next((i for i, words in ICON_WORDS if i not in ICON_FOR.values() and re.search(rf"(?<![a-z])(?:{words})(?![a-z])", about)), None)
+        if found:
+            ICON_FOR[_n] = found
+ICON_FILE.write_text(json.dumps(ICON_FOR, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def pattern(name):
@@ -252,10 +460,14 @@ def icon(name, x, y, cell, color):
     if name not in ICONS:
         return f'<g class="i">{pixels(pattern(name), x, y, cell, color, True)}</g>'
     rows = ICONS[name]
-    if name == "dance":
-        frames = [rows, DANCE2, [r[::-1] for r in rows], DANCE2]
+    if name in ("dance", "glyph"):
+        frames = [rows, DANCE2, [r[::-1] for r in rows], DANCE2] if name == "dance" else [rows, BOLD_A, rows, THIN_A]
         return "".join(f'<g class="d{i+1}">{pixels(f, x, y, cell, color)}</g>' for i, f in enumerate(frames))
     out = f'<g class="i">{pixels(rows, x, y, cell, color, name == "fan")}</g>'
+    for k in "123":
+        layer = pixels(rows, x, y, cell, "inherit" if name == "screens" else color, mark=k)
+        if layer:
+            out += f'<g class="l{k}" style="--c:{cell}px">{layer}</g>'
     size = len(rows) * cell
     if name == "scope":
         m = x + size / 2 - 1
@@ -293,7 +505,7 @@ def card(name, kind):
     w, h, size, body, lead, cell, pad, most, first = {
         "big": (1200, 320, 56, 26, 38, 16, 40, 3, 52),
         "mid": (590, 290, 36, 21, 28, 10, 30, 5, 40),
-        "small": (590, 220, 30, 20, 26, 7, 28, 3, 36)}[kind]
+        "small": (590, 220, 30, 20, 26, 8, 28, 3, 36)}[kind]
     ic = ICON_FOR.get(name, name)
     n = len(ICONS.get(ic, pattern(name)))
     lines = fit(REPOS[name]["description"], body, w - 2 * pad - n * cell - 24, most)
