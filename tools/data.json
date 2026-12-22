@@ -1828,13 +1828,13 @@
   ],
   [
    "2026-12-21",
-   16,
+   26,
    "BorderlessComputing"
   ],
   [
    "2026-12-22",
-   1,
-   null
+   35,
+   "BorderlessComputing"
   ]
  ],
  "name": "Kye Savage (OfficialK8)",
@@ -1849,7 +1849,7 @@
    "https://www.youtube.com/@officialk8music"
   ]
  ],
- "last_commit": "2026-12-21",
+ "last_commit": "2026-12-22",
  "repos": {
   "BorderlessComputing": {
    "description": "One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders.",
@@ -1863,10 +1863,10 @@
    ],
    "stars": 1,
    "fork": false,
-   "pushed": "2026-12-21",
+   "pushed": "2026-12-22",
    "status": "",
-   "latest": "v0.5.2-beta",
-   "rank": 8.93
+   "latest": "v0.5.4-beta",
+   "rank": 52.85
   },
   "chatgpt-archiver": {
    "description": "Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy \u2014 reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page.",
@@ -1929,7 +1929,7 @@
    "topics": [],
    "stars": 17,
    "fork": false,
-   "pushed": "2026-12-21",
+   "pushed": "2026-12-22",
    "status": "",
    "latest": "v0.0.6-x64",
    "rank": 1024.24
@@ -1996,7 +1996,7 @@
   }
  },
  "commits": {
-  "BorderlessComputing": 9,
+  "BorderlessComputing": 53,
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
@@ -2009,20 +2009,20 @@
   "VI-MW3-Emotes": 36
  },
  "downloads": {
-  "BorderlessComputing": 14,
+  "BorderlessComputing": 23,
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 0,
-  "isotherm-sans": 29,
+  "isotherm-sans": 30,
   "md-plus-plus": 0,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1164,
+  "MW32011NCP": 1168,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
   "VI-MW3-Emotes": 0
  },
  "releases": {
-  "BorderlessComputing": 3,
+  "BorderlessComputing": 5,
   "chatgpt-archiver": 4,
   "FUT13Enhanced": 0,
   "isotherm-sans": 1,
@@ -2037,7 +2037,7 @@
  "languages": [
   [
    "C++",
-   0.3481
+   0.348
   ],
   [
    "Python",
@@ -2049,7 +2049,7 @@
   ],
   [
    "TypeScript",
-   0.0893
+   0.0891
   ],
   [
    "Rust",
@@ -2076,12 +2076,12 @@
    0.0055
   ],
   [
-   "HTML",
+   "PowerShell",
    0.0029
   ],
   [
-   "PowerShell",
-   0.0027
+   "HTML",
+   0.0029
   ],
   [
    "Java",
@@ -2106,6 +2106,10 @@
   [
    "Batchfile",
    0.0003
+  ],
+  [
+   "Rich Text Format",
+   0.0001
   ],
   [
    "Shell",

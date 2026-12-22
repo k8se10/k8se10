@@ -17,11 +17,11 @@
 
 <p align="center">
 <a href="https://github.com/k8se10/OneEncode"><img src="assets/repo-OneEncode.svg" width="49%" alt="OneEncode: Local one-encode-to-many-transcode restreaming pipeline for Windows — decode a 2K+ source once, fan out to destination-tuned renditions with per-leg failure isolation."></a>
-<a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011). A maintained fork of VI Emotes; the MW3 version is a plugin for NCP."></a>
+<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/repo-BorderlessComputing.svg" width="49%" alt="BorderlessComputing: One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders."></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/repo-BorderlessComputing.svg" width="49%" alt="BorderlessComputing: One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders."></a>
+<a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011). A maintained fork of VI Emotes; the MW3 version is a plugin for NCP."></a>
 <a href="https://github.com/k8se10/chatgpt-archiver"><img src="assets/repo-chatgpt-archiver.svg" width="49%" alt="chatgpt-archiver: Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy — reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page."></a>
 </p>
 
