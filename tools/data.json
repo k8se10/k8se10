@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "days": [
   [
    "2025-12-21",
@@ -1830,6 +1830,11 @@
    "2026-12-21",
    16,
    "BorderlessComputing"
+  ],
+  [
+   "2026-12-22",
+   1,
+   null
   ]
  ],
  "name": "Kye Savage (OfficialK8)",
@@ -1861,7 +1866,7 @@
    "pushed": "2026-12-21",
    "status": "",
    "latest": "v0.5.2-beta",
-   "rank": 9.0
+   "rank": 8.93
   },
   "chatgpt-archiver": {
    "description": "Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy \u2014 reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page.",
@@ -1872,7 +1877,7 @@
    "pushed": "2026-12-10",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 6.32
+   "rank": 6.27
   },
   "FUT13Enhanced": {
    "description": "FIFA 13 Ultimate Team Revival Project, With future game expansion.",
@@ -1883,7 +1888,7 @@
    "pushed": "2026-12-14",
    "status": "pre-alpha",
    "latest": "",
-   "rank": 120.26
+   "rank": 119.34
   },
   "isotherm-sans": {
    "description": "Open-source geometric sans-serif, modernized from Manrope (OFL) with raised x-height, chamfered corners, and a full weight/width family.",
@@ -1894,7 +1899,7 @@
    "pushed": "2026-12-10",
    "status": "",
    "latest": "v0.5",
-   "rank": 6.11
+   "rank": 6.07
   },
   "md-plus-plus": {
    "description": "A native Windows Markdown editor and viewer, in the spirit of Notepad++ \u2014 built specifically around Markdown.",
@@ -1905,7 +1910,7 @@
    "pushed": "2026-12-10",
    "status": "",
    "latest": "",
-   "rank": 1.29
+   "rank": 1.28
   },
   "MW32011DXVK": {
    "description": "Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine",
@@ -1916,7 +1921,7 @@
    "pushed": "2026-12-08",
    "status": "",
    "latest": "",
-   "rank": 6.04
+   "rank": 5.99
   },
   "MW32011NCP": {
    "description": "Native Community Patches for Call of Duty: Modern Warfare 3 (2011) \u2014 real controller support, visual/QoL enhancements, and netcode security fixes, all native reverse-engineered, not emulated.",
@@ -1927,7 +1932,7 @@
    "pushed": "2026-12-21",
    "status": "",
    "latest": "v0.0.6-x64",
-   "rank": 1032.16
+   "rank": 1024.24
   },
   "OneEncode": {
    "description": "Local one-encode-to-many-transcode restreaming pipeline for Windows \u2014 decode a 2K+ source once, fan out to destination-tuned renditions with per-leg failure isolation.",
@@ -1949,7 +1954,7 @@
    "pushed": "2026-12-14",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 55.09
+   "rank": 54.66
   },
   "OpenNR": {
    "description": "Open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, any GPU. Design stage.",
@@ -1960,7 +1965,7 @@
    "pushed": "2026-12-12",
    "status": "design stage",
    "latest": "",
-   "rank": 2.8
+   "rank": 2.78
   },
   "TF3OpenAPI": {
    "description": "An open native modding platform for Transport Fever 3, growing out of a set of performance fixes. Unofficial, free.",
@@ -1976,7 +1981,7 @@
    "pushed": "2026-12-11",
    "status": "in development",
    "latest": "",
-   "rank": 270.39
+   "rank": 268.31
   },
   "VI-MW3-Emotes": {
    "description": "Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011). A maintained fork of VI Emotes; the MW3 version is a plugin for NCP.",
@@ -1987,7 +1992,7 @@
    "pushed": "2026-12-21",
    "status": "",
    "latest": "",
-   "rank": 35.74
+   "rank": 35.46
   }
  },
  "commits": {
@@ -2010,7 +2015,7 @@
   "isotherm-sans": 29,
   "md-plus-plus": 0,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1162,
+  "MW32011NCP": 1163,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
