@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "days": [
   [
    "2025-12-21",
@@ -1833,8 +1833,13 @@
   ],
   [
    "2026-12-22",
-   45,
+   52,
    "BorderlessComputing"
+  ],
+  [
+   "2026-12-23",
+   4,
+   "md-plus-plus"
   ]
  ],
  "name": "Kye Savage (OfficialK8)",
@@ -1849,7 +1854,7 @@
    "https://www.youtube.com/@officialk8music"
   ]
  ],
- "last_commit": "2026-12-22",
+ "last_commit": "2026-12-23",
  "repos": {
   "BorderlessComputing": {
    "description": "One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders.",
@@ -1863,10 +1868,10 @@
    ],
    "stars": 1,
    "fork": false,
-   "pushed": "2026-12-22",
+   "pushed": "2026-12-23",
    "status": "",
    "latest": "v0.5.4-beta",
-   "rank": 52.85
+   "rank": 52.45
   },
   "chatgpt-archiver": {
    "description": "Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy \u2014 reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page.",
@@ -1877,7 +1882,7 @@
    "pushed": "2026-12-10",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 6.27
+   "rank": 6.22
   },
   "FUT13Enhanced": {
    "description": "FIFA 13 Ultimate Team Revival Project, With future game expansion.",
@@ -1888,7 +1893,7 @@
    "pushed": "2026-12-14",
    "status": "pre-alpha",
    "latest": "",
-   "rank": 119.34
+   "rank": 118.42
   },
   "isotherm-sans": {
    "description": "Open-source geometric sans-serif, modernized from Manrope (OFL) with raised x-height, chamfered corners, and a full weight/width family.",
@@ -1899,7 +1904,7 @@
    "pushed": "2026-12-10",
    "status": "",
    "latest": "v0.5",
-   "rank": 6.07
+   "rank": 6.02
   },
   "md-plus-plus": {
    "description": "A native Windows Markdown editor and viewer, in the spirit of Notepad++ \u2014 built specifically around Markdown.",
@@ -1907,10 +1912,10 @@
    "topics": [],
    "stars": 1,
    "fork": false,
-   "pushed": "2026-12-22",
+   "pushed": "2026-12-23",
    "status": "",
    "latest": "",
-   "rank": 11.28
+   "rank": 22.14
   },
   "MW32011DXVK": {
    "description": "Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine",
@@ -1921,7 +1926,7 @@
    "pushed": "2026-12-08",
    "status": "",
    "latest": "",
-   "rank": 5.99
+   "rank": 5.94
   },
   "MW32011NCP": {
    "description": "Native Community Patches for Call of Duty: Modern Warfare 3 (2011) \u2014 real controller support, visual/QoL enhancements, and netcode security fixes, all native reverse-engineered, not emulated.",
@@ -1929,10 +1934,10 @@
    "topics": [],
    "stars": 18,
    "fork": false,
-   "pushed": "2026-12-22",
+   "pushed": "2026-12-23",
    "status": "",
    "latest": "v0.0.6-x64",
-   "rank": 1024.24
+   "rank": 1016.38
   },
   "OneEncode": {
    "description": "Local one-encode-to-many-transcode restreaming pipeline for Windows \u2014 decode a 2K+ source once, fan out to destination-tuned renditions with per-leg failure isolation.",
@@ -1954,7 +1959,7 @@
    "pushed": "2026-12-14",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 54.66
+   "rank": 54.24
   },
   "OpenNR": {
    "description": "Open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, any GPU. Design stage.",
@@ -1965,7 +1970,7 @@
    "pushed": "2026-12-12",
    "status": "design stage",
    "latest": "",
-   "rank": 2.78
+   "rank": 2.76
   },
   "TF3OpenAPI": {
    "description": "An open native modding platform for Transport Fever 3, growing out of a set of performance fixes. Unofficial, free.",
@@ -1981,7 +1986,7 @@
    "pushed": "2026-12-11",
    "status": "in development",
    "latest": "",
-   "rank": 268.31
+   "rank": 266.26
   },
   "VI-MW3-Emotes": {
    "description": "Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011). A maintained fork of VI Emotes; the MW3 version is a plugin for NCP.",
@@ -1992,7 +1997,7 @@
    "pushed": "2026-12-21",
    "status": "",
    "latest": "",
-   "rank": 35.46
+   "rank": 35.19
   }
  },
  "commits": {
@@ -2000,7 +2005,7 @@
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
-  "md-plus-plus": 12,
+  "md-plus-plus": 23,
   "MW32011DXVK": 8,
   "MW32011NCP": 1882,
   "OneEncode": 89,
@@ -2015,7 +2020,7 @@
   "isotherm-sans": 30,
   "md-plus-plus": 0,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1174,
+  "MW32011NCP": 1177,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2037,11 +2042,11 @@
  "languages": [
   [
    "C++",
-   0.3793
+   0.3853
   ],
   [
    "Python",
-   0.2307
+   0.2352
   ],
   [
    "C#",
@@ -2068,20 +2073,16 @@
    0.0252
   ],
   [
-   "HTML",
-   0.0097
-  ],
-  [
-   "CMake",
-   0.0067
-  ],
-  [
    "JavaScript",
-   0.0058
+   0.0059
+  ],
+  [
+   "HTML",
+   0.0042
   ],
   [
    "PowerShell",
-   0.0029
+   0.0032
   ],
   [
    "Java",
@@ -2094,6 +2095,10 @@
   [
    "GLSL",
    0.0017
+  ],
+  [
+   "CMake",
+   0.0012
   ],
   [
    "Meson",
