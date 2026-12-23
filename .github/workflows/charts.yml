@@ -2,7 +2,8 @@ name: Update charts
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    # GitHub skips many scheduled runs, so ask often. Nothing is committed unless something changed.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
