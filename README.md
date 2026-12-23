@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011), with an emote wheel, music and a party mode. A maintained fork of VI Emotes; the MW3 version is an NCP plugin."></a>
 <a href="https://github.com/k8se10/md-plus-plus"><img src="assets/repo-md-plus-plus.svg" width="49%" alt="md-plus-plus: A native Windows editor for Markdown, MDP and every other text file"></a>
+<a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011), with an emote wheel, music and a party mode. A maintained fork of VI Emotes; the MW3 version is an NCP plugin."></a>
 </p>
 
 <p align="center">

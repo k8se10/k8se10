@@ -1838,7 +1838,7 @@
   ],
   [
    "2026-12-23",
-   15,
+   24,
    "md-plus-plus"
   ]
  ],
@@ -1984,7 +1984,7 @@
    "pushed": "2026-12-23",
    "status": "",
    "latest": "",
-   "rank": 30.14
+   "rank": 38.14
   },
   "MW32011DXVK": {
    "description": "A fork of DXVK tuned for Call of Duty: Modern Warfare 3 (2011). It is the Vulkan renderer inside MW32011NCP.",
@@ -2149,7 +2149,7 @@
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
-  "md-plus-plus": 31,
+  "md-plus-plus": 39,
   "MW32011DXVK": 8,
   "MW32011NCP": 1882,
   "OneEncode": 89,
@@ -2164,7 +2164,7 @@
   "isotherm-sans": 30,
   "md-plus-plus": 0,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1179,
+  "MW32011NCP": 1181,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2186,11 +2186,11 @@
  "languages": [
   [
    "C++",
-   0.3836
+   0.3821
   ],
   [
    "Python",
-   0.2379
+   0.2391
   ],
   [
    "C#",
@@ -2242,14 +2242,14 @@
   ],
   [
    "CMake",
-   0.0011
-  ],
-  [
-   "Meson",
-   0.0004
+   0.0014
   ],
   [
    "HLSL",
+   0.0005
+  ],
+  [
+   "Meson",
    0.0004
   ],
   [
