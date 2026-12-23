@@ -1833,12 +1833,12 @@
   ],
   [
    "2026-12-22",
-   52,
+   53,
    "BorderlessComputing"
   ],
   [
    "2026-12-23",
-   4,
+   14,
    "md-plus-plus"
   ]
  ],
@@ -1860,23 +1860,47 @@
    "description": "One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders.",
    "language": "C#",
    "topics": [
+    "clipboard-sync",
+    "cloudflare-workers",
+    "controller-sharing",
+    "csharp",
     "dotnet",
+    "hole-punching",
+    "keyboard-sharing",
     "kvm",
+    "mouse-sharing",
     "mouse-without-borders",
+    "multi-monitor",
     "peer-to-peer",
-    "windows"
+    "quic",
+    "software-kvm",
+    "windows",
+    "windows-11",
+    "wpf"
    ],
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-23",
    "status": "",
-   "latest": "v0.5.4-beta",
-   "rank": 52.45
+   "latest": "v0.5.5-beta",
+   "rank": 56.44
   },
   "chatgpt-archiver": {
-   "description": "Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy \u2014 reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page.",
+   "description": "Save your ChatGPT conversations as clean Markdown, whole and in bulk. One Windows app that uses your own Chrome, with nothing to install.",
    "language": "Python",
-   "topics": [],
+   "topics": [
+    "archive",
+    "backup",
+    "chatgpt",
+    "chatgpt-export",
+    "conversation-history",
+    "export",
+    "markdown",
+    "openai",
+    "python",
+    "selenium",
+    "windows"
+   ],
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-10",
@@ -1885,9 +1909,22 @@
    "rank": 6.22
   },
   "FUT13Enhanced": {
-   "description": "FIFA 13 Ultimate Team Revival Project, With future game expansion.",
+   "description": "FIFA 13 Ultimate Team on PC, playable again. A local server stands in for the one EA shut down. Single player for now, and built to grow. Pre-alpha.",
    "language": "Rust",
-   "topics": [],
+   "topics": [
+    "blaze",
+    "fifa",
+    "fifa-13",
+    "fifa-ultimate-team",
+    "game-mod",
+    "game-preservation",
+    "modding",
+    "reverse-engineering",
+    "rust",
+    "server-emulator",
+    "ultimate-team",
+    "windows"
+   ],
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-14",
@@ -1896,9 +1933,22 @@
    "rank": 118.42
   },
   "isotherm-sans": {
-   "description": "Open-source geometric sans-serif, modernized from Manrope (OFL) with raised x-height, chamfered corners, and a full weight/width family.",
+   "description": "A free geometric sans-serif font family with a tall x-height and angled corners, made for screens. Based on Manrope, under the SIL Open Font License.",
    "language": "Python",
-   "topics": [],
+   "topics": [
+    "font",
+    "fonts",
+    "fonttools",
+    "geometric-sans",
+    "manrope",
+    "ofl",
+    "open-font-license",
+    "sans-serif",
+    "typeface",
+    "typography",
+    "ui-font",
+    "webfont"
+   ],
    "stars": 2,
    "fork": false,
    "pushed": "2026-12-10",
@@ -1907,20 +1957,52 @@
    "rank": 6.02
   },
   "md-plus-plus": {
-   "description": "A native Windows Markdown editor and viewer, in the spirit of Notepad++ \u2014 built specifically around Markdown.",
+   "description": "A native Windows editor for Markdown, MDP and every other text file",
    "language": "C++",
-   "topics": [],
+   "topics": [
+    "bbcode",
+    "converter",
+    "cpp",
+    "markdown",
+    "markdown-editor",
+    "markdown-plus",
+    "markdown-viewer",
+    "mcp",
+    "mdp",
+    "mediawiki",
+    "notepad",
+    "restructuredtext",
+    "scintilla",
+    "text-editor",
+    "textile",
+    "webview2",
+    "win32",
+    "windows"
+   ],
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-23",
    "status": "",
    "latest": "",
-   "rank": 22.14
+   "rank": 29.14
   },
   "MW32011DXVK": {
-   "description": "Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine",
+   "description": "A fork of DXVK tuned for Call of Duty: Modern Warfare 3 (2011). It is the Vulkan renderer inside MW32011NCP.",
    "language": "C++",
-   "topics": [],
+   "topics": [
+    "call-of-duty",
+    "cpp",
+    "d3d9",
+    "direct3d",
+    "dxvk",
+    "game-mod",
+    "graphics",
+    "modern-warfare-3",
+    "mw3",
+    "spir-v",
+    "vulkan",
+    "windows"
+   ],
    "stars": 0,
    "fork": true,
    "pushed": "2026-12-08",
@@ -1929,9 +2011,28 @@
    "rank": 5.94
   },
   "MW32011NCP": {
-   "description": "Native Community Patches for Call of Duty: Modern Warfare 3 (2011) \u2014 real controller support, visual/QoL enhancements, and netcode security fixes, all native reverse-engineered, not emulated.",
+   "description": "The way to play Call of Duty: Modern Warfare 3 (2011) on PC. Native controller support, Vulkan and DLSS, performance and netcode security fixes, and a plugin API.",
    "language": "C++",
-   "topics": [],
+   "topics": [
+    "call-of-duty",
+    "controller-support",
+    "cpp",
+    "d3d9",
+    "dlss",
+    "dualsense",
+    "game-mod",
+    "iw5",
+    "modding",
+    "modern-warfare-3",
+    "mw3",
+    "plugin-api",
+    "ray-tracing",
+    "reverse-engineering",
+    "security",
+    "vulkan",
+    "windows",
+    "xinput"
+   ],
    "stars": 18,
    "fork": false,
    "pushed": "2026-12-23",
@@ -1940,19 +2041,27 @@
    "rank": 1016.38
   },
   "OneEncode": {
-   "description": "Local one-encode-to-many-transcode restreaming pipeline for Windows \u2014 decode a 2K+ source once, fan out to destination-tuned renditions with per-leg failure isolation.",
+   "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
    "language": "TypeScript",
    "topics": [
+    "electron",
     "ffmpeg",
     "livestreaming",
     "mediamtx",
+    "multistreaming",
     "nodejs",
     "nvenc",
     "obs",
+    "obs-studio",
+    "rerun",
     "restreaming",
+    "rtmp",
+    "streaming",
     "transcoding",
+    "twitch",
     "typescript",
-    "windows"
+    "windows",
+    "youtube"
    ],
    "stars": 1,
    "fork": false,
@@ -1962,9 +2071,22 @@
    "rank": 54.24
   },
   "OpenNR": {
-   "description": "Open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, any GPU. Design stage.",
+   "description": "An open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, for any GPU. Design stage, no code yet.",
    "language": null,
-   "topics": [],
+   "topics": [
+    "gamedev",
+    "gpu",
+    "graphics",
+    "machine-learning",
+    "neural-network",
+    "neural-rendering",
+    "post-processing",
+    "real-time-rendering",
+    "rendering",
+    "sdk",
+    "vulkan",
+    "vulkan-compute"
+   ],
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-12",
@@ -1973,13 +2095,20 @@
    "rank": 2.76
   },
   "TF3OpenAPI": {
-   "description": "An open native modding platform for Transport Fever 3, growing out of a set of performance fixes. Unofficial, free.",
+   "description": "An unofficial expansion and modding platform for Transport Fever 3: live departure boards, British roads, a day clock, older mods and performance fixes. In development.",
    "language": "C++",
    "topics": [
+    "cpp",
+    "game-mod",
+    "lua",
     "modding",
+    "modding-api",
+    "performance",
     "reverse-engineering",
+    "transport-fever",
     "transport-fever-3",
-    "vulkan"
+    "vulkan",
+    "windows"
    ],
    "stars": 2,
    "fork": false,
@@ -1989,9 +2118,24 @@
    "rank": 266.26
   },
   "VI-MW3-Emotes": {
-   "description": "Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011). A maintained fork of VI Emotes; the MW3 version is a plugin for NCP.",
+   "description": "Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011), with an emote wheel, music and a party mode. A maintained fork of VI Emotes; the MW3 version is an NCP plugin.",
    "language": "C++",
-   "topics": [],
+   "topics": [
+    "animation",
+    "call-of-duty",
+    "cpp",
+    "dance",
+    "emote-wheel",
+    "emotes",
+    "fortnite",
+    "game-mod",
+    "gta-vi",
+    "gta6",
+    "modding",
+    "modern-warfare-3",
+    "mw3",
+    "ncp"
+   ],
    "stars": 0,
    "fork": true,
    "pushed": "2026-12-21",
@@ -2001,11 +2145,11 @@
   }
  },
  "commits": {
-  "BorderlessComputing": 53,
+  "BorderlessComputing": 57,
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
-  "md-plus-plus": 23,
+  "md-plus-plus": 30,
   "MW32011DXVK": 8,
   "MW32011NCP": 1882,
   "OneEncode": 89,
@@ -2014,7 +2158,7 @@
   "VI-MW3-Emotes": 36
  },
  "downloads": {
-  "BorderlessComputing": 23,
+  "BorderlessComputing": 27,
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 0,
   "isotherm-sans": 30,
@@ -2027,7 +2171,7 @@
   "VI-MW3-Emotes": 0
  },
  "releases": {
-  "BorderlessComputing": 5,
+  "BorderlessComputing": 6,
   "chatgpt-archiver": 4,
   "FUT13Enhanced": 0,
   "isotherm-sans": 1,
@@ -2042,19 +2186,19 @@
  "languages": [
   [
    "C++",
-   0.3853
+   0.3836
   ],
   [
    "Python",
-   0.2352
+   0.2363
   ],
   [
    "C#",
-   0.0974
+   0.0975
   ],
   [
    "TypeScript",
-   0.0891
+   0.089
   ],
   [
    "Rust",
@@ -2070,19 +2214,19 @@
   ],
   [
    "C",
-   0.0252
+   0.0255
   ],
   [
    "JavaScript",
-   0.0059
+   0.006
   ],
   [
    "HTML",
-   0.0042
+   0.0046
   ],
   [
    "PowerShell",
-   0.0032
+   0.0031
   ],
   [
    "Java",
@@ -2098,7 +2242,7 @@
   ],
   [
    "CMake",
-   0.0012
+   0.0011
   ],
   [
    "Meson",
@@ -2114,7 +2258,7 @@
   ],
   [
    "Rich Text Format",
-   0.0001
+   0.0002
   ],
   [
    "Shell",

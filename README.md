@@ -7,32 +7,32 @@
 <p align="center"><img src="assets/activity.svg" width="100%" alt="Public GitHub contributions per day since July, coloured by project"></p>
 
 <p align="center">
-<a href="https://github.com/k8se10/MW32011NCP"><img src="assets/repo-MW32011NCP.svg" width="100%" alt="MW32011NCP: Native Community Patches for Call of Duty: Modern Warfare 3 (2011) — real controller support, visual/QoL enhancements, and netcode security fixes, all native reverse-engineered, not emulated."></a>
+<a href="https://github.com/k8se10/MW32011NCP"><img src="assets/repo-MW32011NCP.svg" width="100%" alt="MW32011NCP: The way to play Call of Duty: Modern Warfare 3 (2011) on PC. Native controller support, Vulkan and DLSS, performance and netcode security fixes, and a plugin API."></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/TF3OpenAPI"><img src="assets/repo-TF3OpenAPI.svg" width="49%" alt="TF3OpenAPI: An open native modding platform for Transport Fever 3, growing out of a set of performance fixes. Unofficial, free."></a>
-<a href="https://github.com/k8se10/FUT13Enhanced"><img src="assets/repo-FUT13Enhanced.svg" width="49%" alt="FUT13Enhanced: FIFA 13 Ultimate Team Revival Project, With future game expansion."></a>
+<a href="https://github.com/k8se10/TF3OpenAPI"><img src="assets/repo-TF3OpenAPI.svg" width="49%" alt="TF3OpenAPI: An unofficial expansion and modding platform for Transport Fever 3: live departure boards, British roads, a day clock, older mods and performance fixes. In development."></a>
+<a href="https://github.com/k8se10/FUT13Enhanced"><img src="assets/repo-FUT13Enhanced.svg" width="49%" alt="FUT13Enhanced: FIFA 13 Ultimate Team on PC, playable again. A local server stands in for the one EA shut down. Single player for now, and built to grow. Pre-alpha."></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/OneEncode"><img src="assets/repo-OneEncode.svg" width="49%" alt="OneEncode: Local one-encode-to-many-transcode restreaming pipeline for Windows — decode a 2K+ source once, fan out to destination-tuned renditions with per-leg failure isolation."></a>
 <a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/repo-BorderlessComputing.svg" width="49%" alt="BorderlessComputing: One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders."></a>
+<a href="https://github.com/k8se10/OneEncode"><img src="assets/repo-OneEncode.svg" width="49%" alt="OneEncode: Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS."></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011). A maintained fork of VI Emotes; the MW3 version is a plugin for NCP."></a>
-<a href="https://github.com/k8se10/md-plus-plus"><img src="assets/repo-md-plus-plus.svg" width="49%" alt="md-plus-plus: A native Windows Markdown editor and viewer, in the spirit of Notepad++ — built specifically around Markdown."></a>
+<a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011), with an emote wheel, music and a party mode. A maintained fork of VI Emotes; the MW3 version is an NCP plugin."></a>
+<a href="https://github.com/k8se10/md-plus-plus"><img src="assets/repo-md-plus-plus.svg" width="49%" alt="md-plus-plus: A native Windows editor for Markdown, MDP and every other text file"></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/chatgpt-archiver"><img src="assets/repo-chatgpt-archiver.svg" width="49%" alt="chatgpt-archiver: Export ChatGPT conversations to clean Markdown, bypassing the broken select-all/copy — reads the same API the ChatGPT web app itself uses (or a bulk export, for large accounts) instead of scraping the rendered page."></a>
-<a href="https://github.com/k8se10/isotherm-sans"><img src="assets/repo-isotherm-sans.svg" width="49%" alt="isotherm-sans: Open-source geometric sans-serif, modernized from Manrope (OFL) with raised x-height, chamfered corners, and a full weight/width family."></a>
+<a href="https://github.com/k8se10/chatgpt-archiver"><img src="assets/repo-chatgpt-archiver.svg" width="49%" alt="chatgpt-archiver: Save your ChatGPT conversations as clean Markdown, whole and in bulk. One Windows app that uses your own Chrome, with nothing to install."></a>
+<a href="https://github.com/k8se10/isotherm-sans"><img src="assets/repo-isotherm-sans.svg" width="49%" alt="isotherm-sans: A free geometric sans-serif font family with a tall x-height and angled corners, made for screens. Based on Manrope, under the SIL Open Font License."></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/MW32011DXVK"><img src="assets/repo-MW32011DXVK.svg" width="49%" alt="MW32011DXVK: Vulkan-based implementation of D3D8, 9, 10 and 11 for Linux / Wine"></a>
-<a href="https://github.com/k8se10/OpenNR"><img src="assets/repo-OpenNR.svg" width="49%" alt="OpenNR: Open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, any GPU. Design stage."></a>
+<a href="https://github.com/k8se10/MW32011DXVK"><img src="assets/repo-MW32011DXVK.svg" width="49%" alt="MW32011DXVK: A fork of DXVK tuned for Call of Duty: Modern Warfare 3 (2011). It is the Vulkan renderer inside MW32011NCP."></a>
+<a href="https://github.com/k8se10/OpenNR"><img src="assets/repo-OpenNR.svg" width="49%" alt="OpenNR: An open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, for any GPU. Design stage, no code yet."></a>
 </p>
 
 <p align="center"><img src="assets/languages.svg" width="100%" alt="Languages used across my public projects"></p>
@@ -49,6 +49,7 @@
 <img src="https://img.shields.io/badge/Node.js-0f1214?style=for-the-badge&logo=nodedotjs&logoColor=35d07f" alt="Node.js">
 <img src="https://img.shields.io/badge/.NET-0f1214?style=for-the-badge&logo=dotnet&logoColor=4d9dff" alt=".NET">
 <img src="https://img.shields.io/badge/OBS-0f1214?style=for-the-badge&logo=obsstudio&logoColor=a78bfa" alt="OBS">
+<img src="https://img.shields.io/badge/Electron-0f1214?style=for-the-badge&logo=electron&logoColor=ff6ac1" alt="Electron">
 </p>
 
 <p align="center">
