@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "days": [
   [
    "2025-12-21",
@@ -1838,7 +1838,12 @@
   ],
   [
    "2026-12-23",
-   26,
+   30,
+   "md-plus-plus"
+  ],
+  [
+   "2026-12-24",
+   5,
    "md-plus-plus"
   ]
  ],
@@ -1854,7 +1859,7 @@
    "https://www.youtube.com/@officialk8music"
   ]
  ],
- "last_commit": "2026-12-23",
+ "last_commit": "2026-12-24",
  "repos": {
   "BorderlessComputing": {
    "description": "One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders.",
@@ -1883,7 +1888,7 @@
    "pushed": "2026-12-23",
    "status": "",
    "latest": "v0.5.5-beta",
-   "rank": 56.44
+   "rank": 56.01
   },
   "chatgpt-archiver": {
    "description": "Save your ChatGPT conversations as clean Markdown, whole and in bulk. One Windows app that uses your own Chrome, with nothing to install.",
@@ -1906,7 +1911,7 @@
    "pushed": "2026-12-10",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 6.22
+   "rank": 6.18
   },
   "FUT13Enhanced": {
    "description": "FIFA 13 Ultimate Team on PC, playable again. A local server stands in for the one EA shut down. Single player for now, and built to grow. Pre-alpha.",
@@ -1930,7 +1935,7 @@
    "pushed": "2026-12-14",
    "status": "pre-alpha",
    "latest": "",
-   "rank": 118.42
+   "rank": 117.51
   },
   "isotherm-sans": {
    "description": "A free geometric sans-serif font family with a tall x-height and angled corners, made for screens. Based on Manrope, under the SIL Open Font License.",
@@ -1954,7 +1959,7 @@
    "pushed": "2026-12-10",
    "status": "",
    "latest": "v0.5",
-   "rank": 6.02
+   "rank": 5.97
   },
   "md-plus-plus": {
    "description": "A native Windows editor for Markdown, MDP and every other text file",
@@ -1981,10 +1986,10 @@
    ],
    "stars": 1,
    "fork": false,
-   "pushed": "2026-12-23",
+   "pushed": "2026-12-24",
    "status": "",
-   "latest": "",
-   "rank": 40.14
+   "latest": "mdp-v1",
+   "rank": 48.81
   },
   "MW32011DXVK": {
    "description": "A fork of DXVK tuned for Call of Duty: Modern Warfare 3 (2011). It is the Vulkan renderer inside MW32011NCP.",
@@ -2008,7 +2013,7 @@
    "pushed": "2026-12-08",
    "status": "",
    "latest": "",
-   "rank": 5.94
+   "rank": 5.9
   },
   "MW32011NCP": {
    "description": "The way to play Call of Duty: Modern Warfare 3 (2011) on PC. Native controller support, Vulkan and DLSS, performance and netcode security fixes, and a plugin API.",
@@ -2035,10 +2040,10 @@
    ],
    "stars": 18,
    "fork": false,
-   "pushed": "2026-12-23",
+   "pushed": "2026-12-24",
    "status": "",
    "latest": "v0.0.6-x64",
-   "rank": 1016.38
+   "rank": 1008.58
   },
   "OneEncode": {
    "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
@@ -2068,7 +2073,7 @@
    "pushed": "2026-12-14",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 54.24
+   "rank": 53.83
   },
   "OpenNR": {
    "description": "An open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, for any GPU. Design stage, no code yet.",
@@ -2092,7 +2097,7 @@
    "pushed": "2026-12-12",
    "status": "design stage",
    "latest": "",
-   "rank": 2.76
+   "rank": 2.74
   },
   "TF3OpenAPI": {
    "description": "An unofficial expansion and modding platform for Transport Fever 3: live departure boards, British roads, a day clock, older mods and performance fixes. In development.",
@@ -2115,7 +2120,7 @@
    "pushed": "2026-12-11",
    "status": "in development",
    "latest": "",
-   "rank": 266.26
+   "rank": 264.21
   },
   "VI-MW3-Emotes": {
    "description": "Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011), with an emote wheel, music and a party mode. A maintained fork of VI Emotes; the MW3 version is an NCP plugin.",
@@ -2141,7 +2146,7 @@
    "pushed": "2026-12-21",
    "status": "",
    "latest": "",
-   "rank": 35.19
+   "rank": 34.92
   }
  },
  "commits": {
@@ -2149,7 +2154,7 @@
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
-  "md-plus-plus": 41,
+  "md-plus-plus": 50,
   "MW32011DXVK": 8,
   "MW32011NCP": 1882,
   "OneEncode": 89,
@@ -2161,10 +2166,10 @@
   "BorderlessComputing": 27,
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 0,
-  "isotherm-sans": 30,
-  "md-plus-plus": 0,
+  "isotherm-sans": 32,
+  "md-plus-plus": 5,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1184,
+  "MW32011NCP": 1188,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2175,7 +2180,7 @@
   "chatgpt-archiver": 4,
   "FUT13Enhanced": 0,
   "isotherm-sans": 1,
-  "md-plus-plus": 0,
+  "md-plus-plus": 2,
   "MW32011DXVK": 0,
   "MW32011NCP": 21,
   "OneEncode": 4,
@@ -2186,11 +2191,11 @@
  "languages": [
   [
    "C++",
-   0.3821
+   0.3837
   ],
   [
    "Python",
-   0.2391
+   0.2384
   ],
   [
    "C#",
@@ -2214,15 +2219,15 @@
   ],
   [
    "C",
-   0.0255
+   0.0254
   ],
   [
    "JavaScript",
-   0.006
+   0.0058
   ],
   [
    "HTML",
-   0.0046
+   0.0043
   ],
   [
    "PowerShell",
@@ -2242,7 +2247,7 @@
   ],
   [
    "CMake",
-   0.0014
+   0.0011
   ],
   [
    "HLSL",
