@@ -126,7 +126,7 @@ for n in meta if os.environ.get("TRAFFIC_TOKEN") else ():
     if got["clones"]:
         through.append(max(c["timestamp"][:10] for c in got["clones"]))
 if through:
-    history["through"] = min(through)  # repos are counted at different hours, so stop at the last day all have
+    history["through"] = max(through)  # the newest day GitHub has for any repo
 HISTORY.write_text(re.sub(r"\n {3,}|\n +(?=[\]}])", " ", json.dumps(history, indent=1)) + "\n", encoding="utf-8", newline="\n")
 
 LEDGER.write_text(json.dumps(ledger, indent=1) + "\n", encoding="utf-8", newline="\n")

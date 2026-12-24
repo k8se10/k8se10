@@ -509,6 +509,7 @@ def card(name, kind):
         "small": (590, 220, 30, 20, 26, 8, 28, 3, 36)}[kind]
     ic = ICON_FOR.get(name, name)
     n = len(ICONS.get(ic, pattern(name)))
+    size = min(size, int(size * (w - 2 * pad - n * cell - 16) / (measure(name, size) * 1.06)))  # clear of the icon
     lines = fit(REPOS[name]["description"], body, w - 2 * pad - n * cell - 24, most)
     foot = facts(name)
     css = (font_css([("ExtraBold", 800), ("Medium", 500)], name + "".join(lines) + "".join(foot))
@@ -656,13 +657,16 @@ def languages():
 
 
 HISTORY = json.loads((ROOT / "tools" / "history.json").read_text(encoding="utf-8"))
-THROUGH = day(HISTORY["through"]) if HISTORY["through"] else None  # last day with clone counts for every repo
+THROUGH = day(HISTORY["through"]) if HISTORY["through"] else None  # newest day GitHub has clone counts for
 
 
-def cloned(name, ago):
-    """[clones, unique cloners] of a repo, so many days before the last counted one."""
-    d = (THROUGH - datetime.timedelta(ago)).isoformat() if THROUGH else ""
-    return HISTORY["clones"].get(name, {}).get(d, [0, 0])
+def cloned(name, ago, end=None):
+    """[clones, unique cloners] of a repo, so many days before the end, or before its own newest day.
+    GitHub counts some repos later than others, and a day still missing must not look like a drop."""
+    kept = HISTORY["clones"].get(name)
+    if not kept:
+        return [0, 0]
+    return kept.get(((end or day(max(kept))) - datetime.timedelta(ago)).isoformat(), [0, 0])
 
 
 def cloners(name, first, last):
@@ -713,53 +717,74 @@ RISE = (".b{transform-origin:0 var(--y);animation:grow .7s cubic-bezier(.2,.8,.2
         "@keyframes grow{from{transform:scaleY(0)}}")
 
 
-def trends():
-    w, h, pad, base, tall = 1200, 500, 40, 380, 190
-    pw = (w - 2 * pad - 60) / 2
-    first = min((d for r in HISTORY["clones"].values() for d in r), default=None)
-    span = min(30, max(14, (THROUGH - day(first)).days + 1)) if first else 14
-    left = [{n: cloned(n, i)[0] for n in ORDER} for i in range(span - 1, -1, -1)]
-    right = [GAINS.get((NOW - datetime.timedelta(i)).isoformat(), {}) for i in range(span - 1, -1, -1)]
-    since = nice(day(min(HISTORY["downloads"])))
-    early = (NOW - day(min(HISTORY["downloads"]))).days < span
-    panels = [(left, THROUGH, "clones", f"in {span} days, up to {nice(THROUGH)}" if THROUGH else "not counted yet"),
-              (right, NOW, "downloads", f"since {since}, when daily counting began" if early else f"in {span} days, up to {nice(NOW)}")]
-    legend = list(PROJECT.items()) + [("Other", MID)]
-    note = "Clones include bots and automated builds."
-    css = fonts("0123456789,." + note + "".join(a + " " + c for _, _, a, c in panels) + "".join(n for n, _ in legend)
-                + "".join(nice(e - datetime.timedelta(i)) for _, e, _, _ in panels if e for i in (0, span // 2, span - 1))) + RISE + STILL
-    b, titles = [], []
-    for k, (rows, end, word, when) in enumerate(panels):
-        x0 = pad + k * (pw + 60)
-        total = sum(sum(r.values()) for r in rows)
-        peak = max(max(sum(r.values()) for r in rows), 1)
-        titles.append(f"{total:,} {word} {when}")
-        b.append(f'<text x="{x0}" y="96" fill="{INK}"><tspan class="x" font-size="64">{total:,}</tspan><tspan dx="14" font-size="30">{word}</tspan></text>'
-                 f'<text x="{x0}" y="132" fill="{MID}" font-size="20">{when}</text>'
-                 f'<path d="M{x0} {base+1}h{pw}" stroke="{LINE}" stroke-width="2"/>')
-        step = pw / span
-        for i, r in enumerate(rows):
-            y = base
-            parts = [(c, r.get(n, 0)) for n, c in PROJECT.items()] + [(MID, sum(v for n, v in r.items() if n not in PROJECT))]
-            for c, v in parts:
-                if v:
-                    bh = v / peak * tall
-                    gap = 2 if y < base and bh > 4 else 0
-                    b.append(f'<rect class="b" style="--y:{base}px;animation-delay:{0.2+i*1.2/span:.2f}s" x="{x0+i*step+1:.1f}" y="{y-bh:.1f}" '
-                             f'width="{step-4:.1f}" height="{bh-gap:.1f}" rx="2" fill="{c}"/>')
-                    y -= bh
-        top = max(range(span), key=lambda i: sum(rows[i].values()))
-        if total:
-            b.append(f'<text x="{min(max(x0+(top+.5)*step, x0+24), x0+pw-24):.1f}" y="{base-tall-10}" text-anchor="middle" fill="{INK}" font-size="20">{peak:,}</text>')
-        if end:
-            for i, anchor in ((0, "start"), (span - 1, "end")):
-                b.append(f'<text x="{x0 if not i else x0+pw:.1f}" y="{base+30}" text-anchor="{anchor}" fill="{MID}" font-size="20">{nice(end-datetime.timedelta(span-1-i))}</text>')
+def widget(file, value, word, when, bars, ends, tip):
+    """A headline with bars under it. bars: [{repo: count}], ends: the two axis labels, tip: text for the tallest bar."""
+    w, h, pad, base, tall = 590, 400, 30, 296, 110
+    span = w - 2 * pad
+    totals = {n: sum(r.get(n, 0) for r in bars) for n in ORDER}
+    # name the biggest projects while there is room and their colours differ; the rest share one grey
+    named, room = {}, span - 26 - measure("Other", 19)
+    for n in sorted((n for n in ORDER if totals[n]), key=lambda n: -totals[n]):
+        need = 26 + measure(n, 19) + 18
+        if COLORS[n] not in named.values() and need <= room:
+            named[n] = COLORS[n]
+            room -= need
+    legend = [*named.items()] + ([("Other", MID)] if any(totals[n] for n in ORDER if n not in named) else [])
+    css = fonts(value + word + when + tip + "".join(ends) + "".join(n for n, _ in legend)) + RISE + STILL
+    b = [f'<text x="{pad}" y="82" fill="{INK}"><tspan class="x" font-size="64">{value}</tspan><tspan dx="12" font-size="28">{word}</tspan></text>',
+         f'<text x="{pad}" y="116" fill="{MID}" font-size="20">{escape(when)}</text>',
+         f'<path d="M{pad} {base+1}h{span}" stroke="{LINE}" stroke-width="2"/>']
+    step = span / max(len(bars), 14)
+    peak = max([sum(r.values()) for r in bars] + [1])
+    for i, r in enumerate(bars):
+        y = base
+        for c, v in [(c, r.get(n, 0)) for n, c in named.items()] + [(MID, sum(v for n, v in r.items() if n not in named))]:
+            if v:
+                bh = max(v / peak * tall, 2)
+                gap = 2 if y < base and bh > 4 else 0
+                b.append(f'<rect class="b" style="--y:{base}px;animation-delay:{0.2+i*1.2/len(bars):.2f}s" x="{pad+i*step+1:.1f}" y="{y-bh:.1f}" '
+                         f'width="{max(step-3, 2):.1f}" height="{bh-gap:.1f}" rx="2" fill="{c}"/>')
+                y -= bh
+    if tip and any(totals.values()):
+        top = max(range(len(bars)), key=lambda i: sum(bars[i].values()))
+        half = measure(tip, 19) / 2
+        b.append(f'<text x="{min(max(pad+(top+.5)*step, pad+half), w-pad-half):.1f}" y="{base-tall-10}" text-anchor="middle" fill="{INK}" font-size="19">{escape(tip)}</text>')
+    b.append(f'<text x="{pad}" y="{base+28}" fill="{MID}" font-size="19">{escape(ends[0])}</text>'
+             f'<text x="{w-pad}" y="{base+28}" text-anchor="end" fill="{MID}" font-size="19">{escape(ends[1])}</text>')
     x = pad
     for n, c in legend:
-        b.append(f'<rect x="{x:.1f}" y="{h-46}" width="16" height="16" rx="3" fill="{c}"/><text x="{x+24:.1f}" y="{h-31}" fill="{INK}" font-size="20">{escape(n)}</text>')
-        x += 24 + measure(n, 20) + 28
-    (OUT / "trends.svg").write_text(svg(w, h, "; ".join(titles) + ". " + note, css, "".join(b)), encoding="utf-8")
-    return "; ".join(titles)
+        b.append(f'<rect x="{x:.1f}" y="{h-41}" width="15" height="15" rx="3" fill="{c}"/><text x="{x+22:.1f}" y="{h-27}" fill="{INK}" font-size="19">{escape(n)}</text>')
+        x += 26 + measure(n, 19) + 18
+    title = f"{value} {word} {when}"
+    (OUT / f"{file}.svg").write_text(svg(w, h, title, css, "".join(b)), encoding="utf-8")
+    return title
+
+
+def clones():
+    if not THROUGH:
+        return widget("clones", "0", "clones", "not counted yet", [], ("", ""), "")
+    first = day(min(d for r in HISTORY["clones"].values() for d in r))
+    span = min(30, max(14, (THROUGH - first).days + 1))
+    bars = [{n: cloned(n, i, THROUGH)[0] for n in ORDER} for i in range(span - 1, -1, -1)]
+    days = [sum(r.values()) for r in bars]
+    return widget("clones", f"{sum(days):,}", "clones", f"in {span} days, bots and automated builds included", bars,
+                  (nice(THROUGH - datetime.timedelta(span - 1)), nice(THROUGH)), f"{max(days):,}")
+
+
+def downloads():
+    """All-time downloads, one bar per release. File ids only ever go up, so they give the order."""
+    ledger = json.loads((ROOT / "tools" / "downloads.json").read_text(encoding="utf-8"))
+    found = {}
+    for n in ORDER:
+        for i, (tag, c) in ledger.get(n, {}).items():
+            old = found.get((n, tag), (int(i), 0))
+            found[n, tag] = (min(old[0], int(i)), old[1] + c)
+    order = sorted(found, key=lambda k: found[k][0])
+    today = sum(GAINS.get(NOW.isoformat(), {}).values())
+    when = f"from {count(len(order), 'release')}, {f'+{today:,}' if today else 'none yet'} on {nice(NOW)}"
+    best = max(order, key=lambda k: found[k][1], default=None)
+    return widget("downloads", f"{sum(DATA['downloads'].values()):,}", "downloads", when, [{n: found[n, t][1]} for n, t in order],
+                  ("First release", "Latest"), f"{found[best][1]:,} for {short(best[1])}" if best else "")
 
 
 def spotlight(file, label, name, empty):
@@ -774,7 +799,7 @@ def spotlight(file, label, name, empty):
     if file == "breakout":
         big, sub = f"{growth(name):.1f}x", "the cloners of the week before"
     else:
-        big, sub = f"{k['cloners']:,}", f"cloners in the week to {nice(THROUGH)}" if THROUGH else "cloners counted yet"
+        big, sub = f"{k['cloners']:,}", "cloners in its latest week"
     also = [f"+{count(k[x], x[:-1])}" for x in ("downloads", "stars") if k[x]]
     foot = ", ".join(also) + " this week" if also else f"Started {nice(day(REPOS[name]['created']))}"
     ic = ICON_FOR.get(name, name)
@@ -805,7 +830,7 @@ def board():
     w, pad, top, lead = 1200, 40, 176, 50
     h = top + lead * len(rows) + 16
     head = "Every project"
-    note = f"Clones cover the 14 days up to {nice(THROUGH)}. Trend compares cloners this week with last week." if THROUGH else "Clones are not counted yet."
+    note = f"Updated {nice(NOW)}. GitHub has counted clones up to {nice(THROUGH)}. Trend compares cloners week on week." if THROUGH else "Clones are not counted yet."
     cols = [(640, "Clones"), (770, "Cloners"), (900, "Trend"), (1050, "Downloads"), (1160, "Stars")]
     css = fonts(head + note + "Clones per day" + "".join(c for _, c in cols) + "".join(rows) + "0123456789,+-%new") + RISE + STILL
     b = [f'<text class="x" x="{pad}" y="66" fill="{INK}" font-size="36">{head}</text>',
@@ -866,21 +891,27 @@ def readme():
         alt = html.escape(f"{name}: {REPOS[name]['description']}".rstrip(": "))
         return f'<a href="https://github.com/{USER}/{quote(name)}"><img src="assets/repo-{quote(name)}.svg" width="{width}" alt="{alt}"></a>'
 
-    def spot(file, name):
-        img = f'<img src="assets/{file}.svg" width="49%" alt="{html.escape(ALT[file])}">'
-        return f'<a href="https://github.com/{USER}/{quote(name)}">{img}</a>' if name else img
+    def pair(*files):
+        out = []
+        for file, name in files:
+            img = f'<img src="assets/{file}.svg" width="49%" alt="{html.escape(ALT[file])}">'
+            out.append(f'<a href="https://github.com/{USER}/{quote(name)}">{img}</a>' if name else img)
+        return '<p align="center">\n' + "\n".join(out) + "\n</p>"
 
     parts = ["<!-- Written by tools/build.py every hour. Edits made here are overwritten. -->",
              full("banner", f"A hex dump whose patched bytes spell K8. Decoded, it reads: {HANDLE}, {', '.join(ROLES)}."),
+             "## Stats",
              full("flexes", "Live totals: commits, downloads, releases, best days and stars"),
-             full("trends", ALT["trends"]),
-             '<p align="center">\n' + "\n".join(spot(f, n) for f, n in (("breakout", BREAKOUT), ("upcoming", UPCOMING))) + "\n</p>",
+             pair(("clones", None), ("downloads", None)),
+             pair(("breakout", BREAKOUT), ("upcoming", UPCOMING)),
              full("board", ALT["board"]),
              full("activity", "Public GitHub contributions per day since July, coloured by project")]
     if ORDER:
+        parts.append("## Projects")
         parts.append(f'<p align="center">\n{link(ORDER[0], "100%")}\n</p>')
     for i in range(1, len(ORDER), 2):
         parts.append('<p align="center">\n' + "\n".join(link(n, "49%") for n in ORDER[i:i+2]) + "\n</p>")
+    parts.append("## Languages and tools")
     parts.append(full("languages", "Languages used across my public projects"))
     tools = [(n, LOGOS.get(n, n.lower())) for n, _ in DATA["languages"][:6]]
     tagged = {x for r in REPOS.values() for x in r["topics"]}
@@ -904,7 +935,7 @@ banner()
 flexes()
 activity()
 languages()
-ALT = {"trends": trends(), "board": board(),
+ALT = {"clones": clones(), "downloads": downloads(), "board": board(),
        "breakout": spotlight("breakout", "Breakout", BREAKOUT, "Nothing has broken out this week. A project lands here when its cloners grow by half or more in a week."),
        "upcoming": spotlight("upcoming", "Up and coming", UPCOMING, "No new projects right now.")}
 for i, name in enumerate(ORDER):
