@@ -2180,7 +2180,7 @@
   "isotherm-sans": 32,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1194,
+  "MW32011NCP": 1197,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2206,15 +2206,15 @@
   ],
   [
    "Python",
-   0.2384
+   0.2382
   ],
   [
    "C#",
-   0.096
+   0.0962
   ],
   [
    "TypeScript",
-   0.089
+   0.0889
   ],
   [
    "Rust",
