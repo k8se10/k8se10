@@ -669,19 +669,25 @@ def cloners(name, first, last):
     return sum(cloned(name, i)[1] for i in range(first, last))
 
 
-def gains():
-    """New downloads per day and repo: {day: {repo: count}}. Starts the day after the first snapshot."""
-    snaps = sorted(HISTORY["downloads"].items())
+def gains(kind):
+    """New downloads or stars per day and repo: {day: {repo: count}}. Starts the day after the first snapshot."""
+    snaps = sorted(HISTORY[kind].items())
     out = {}
     for (d0, a), (d1, b) in zip(snaps, snaps[1:]):
         out[d1] = {n: max(0, v - a.get(n, 0)) for n, v in b.items() if n in a or REPOS.get(n, {}).get("created", "") > d0}
     return out
 
 
-GAINS = gains()
+GAINS, STARRED = gains("downloads"), gains("stars")
 NOW = day(max(HISTORY["downloads"]))
-WEEK = {n: {"cloners": cloners(n, 0, 7), "before": cloners(n, 7, 14), "stars": REPOS[n]["stars_week"],
-            "downloads": sum(g.get(n, 0) for d, g in GAINS.items() if (NOW - day(d)).days < 7)} for n in ORDER}
+
+
+def lately(new, name):
+    return sum(g.get(name, 0) for d, g in new.items() if (NOW - day(d)).days < 7)
+
+
+WEEK = {n: {"cloners": cloners(n, 0, 7), "before": cloners(n, 7, 14),
+            "downloads": lately(GAINS, n), "stars": lately(STARRED, n)} for n in ORDER}
 
 
 def age(name):
