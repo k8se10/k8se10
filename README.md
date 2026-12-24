@@ -4,6 +4,15 @@
 
 <p align="center"><img src="assets/flexes.svg" width="100%" alt="Live totals: commits, downloads, releases, best days and stars"></p>
 
+<p align="center"><img src="assets/trends.svg" width="100%" alt="6,778 clones in 14 days, up to 22 Dec; 56 downloads since 21 Dec, when daily counting began"></p>
+
+<p align="center">
+<a href="https://github.com/k8se10/md-plus-plus"><img src="assets/breakout.svg" width="49%" alt="Breakout: md-plus-plus. 1.6x the cloners of the week before. +8 downloads this week."></a>
+<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/upcoming.svg" width="49%" alt="Up and coming: BorderlessComputing. 79 cloners in the week to 22 Dec. +13 downloads, +1 star this week."></a>
+</p>
+
+<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 5,955 clones, 1,194 downloads; BorderlessComputing: 179 clones, 27 downloads; VI-MW3-Emotes: 166 clones, 0 downloads; OneEncode: 106 clones, 7 downloads; md-plus-plus: 81 clones, 8 downloads; FUT13Enhanced: 68 clones, 0 downloads; OpenNR: 66 clones, 0 downloads; TF3OpenAPI: 44 clones, 0 downloads; MW32011DXVK: 44 clones, 0 downloads; chatgpt-archiver: 43 clones, 16 downloads; isotherm-sans: 26 clones, 32 downloads"></p>
+
 <p align="center"><img src="assets/activity.svg" width="100%" alt="Public GitHub contributions per day since July, coloured by project"></p>
 
 <p align="center">

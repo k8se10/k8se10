@@ -1886,6 +1886,8 @@
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-24",
+   "created": "2026-12-21",
+   "stars_week": 1,
    "status": "",
    "latest": "v0.5.5-beta",
    "rank": 56.01
@@ -1909,6 +1911,8 @@
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-10",
+   "created": "2026-08-12",
+   "stars_week": 0,
    "status": "",
    "latest": "v0.3.2",
    "rank": 6.18
@@ -1933,6 +1937,8 @@
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-14",
+   "created": "2026-12-04",
+   "stars_week": 0,
    "status": "pre-alpha",
    "latest": "",
    "rank": 117.51
@@ -1957,6 +1963,8 @@
    "stars": 2,
    "fork": false,
    "pushed": "2026-12-10",
+   "created": "2026-08-23",
+   "stars_week": 0,
    "status": "",
    "latest": "v0.5",
    "rank": 5.97
@@ -1987,6 +1995,8 @@
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-24",
+   "created": "2026-08-16",
+   "stars_week": 0,
    "status": "",
    "latest": "mdp-v1",
    "rank": 48.81
@@ -2011,6 +2021,8 @@
    "stars": 0,
    "fork": true,
    "pushed": "2026-12-08",
+   "created": "2026-09-23",
+   "stars_week": 0,
    "status": "",
    "latest": "",
    "rank": 5.9
@@ -2041,6 +2053,8 @@
    "stars": 18,
    "fork": false,
    "pushed": "2026-12-24",
+   "created": "2026-07-14",
+   "stars_week": 2,
    "status": "",
    "latest": "v0.0.6-x64",
    "rank": 1008.58
@@ -2071,6 +2085,8 @@
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-14",
+   "created": "2026-08-12",
+   "stars_week": 0,
    "status": "",
    "latest": "v0.3.2",
    "rank": 53.83
@@ -2095,6 +2111,8 @@
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-12",
+   "created": "2026-12-12",
+   "stars_week": 0,
    "status": "design stage",
    "latest": "",
    "rank": 2.74
@@ -2118,6 +2136,8 @@
    "stars": 2,
    "fork": false,
    "pushed": "2026-12-11",
+   "created": "2026-10-11",
+   "stars_week": 0,
    "status": "in development",
    "latest": "",
    "rank": 264.21
@@ -2144,6 +2164,8 @@
    "stars": 0,
    "fork": true,
    "pushed": "2026-12-21",
+   "created": "2026-12-20",
+   "stars_week": 0,
    "status": "",
    "latest": "",
    "rank": 34.92
@@ -2167,9 +2189,9 @@
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 0,
   "isotherm-sans": 32,
-  "md-plus-plus": 5,
+  "md-plus-plus": 8,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1191,
+  "MW32011NCP": 1194,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,

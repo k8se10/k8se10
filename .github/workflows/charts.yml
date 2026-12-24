@@ -26,10 +26,12 @@ jobs:
       - run: python tools/fetch.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # Clone counts. A fine-grained token with read access to Administration on the public repos.
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
       - run: python tools/build.py
       - name: Commit if anything changed
         run: |
-          git add -A assets README.md tools/data.json tools/downloads.json tools/style.json tools/icons.json
+          git add -A assets README.md tools/data.json tools/downloads.json tools/history.json tools/style.json tools/icons.json
           git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update charts"
           git push

@@ -1,9 +1,10 @@
 """Collects public GitHub numbers into tools/data.json. Standard library only.
 
-Everything here is what a logged-out visitor can see. If any request fails or looks
-wrong the script stops, so the last good charts stay up.
+Everything here is what a logged-out visitor can see, except clone counts. Those need
+TRAFFIC_TOKEN, a token that can read each repo's traffic. Without it the saved ones stay.
+If any other request fails or looks wrong the script stops, so the last good charts stay up.
 """
-import base64, collections, datetime, json, os, re, urllib.error, urllib.parse, urllib.request
+import base64, collections, datetime, json, os, re, subprocess, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 USER = "k8se10"
@@ -11,21 +12,23 @@ OUT = Path(__file__).with_name("data.json")
 # Last known download count of every release file ever seen: {repo: {asset id: [tag, count]}}.
 # Archived releases are drafts, which only the owner can see, so their counts live on here.
 LEDGER = Path(__file__).with_name("downloads.json")
+# GitHub forgets clones after 14 days and never dates downloads, so both are kept here by day:
+# {clones: {repo: {day: [clones, unique cloners]}}, downloads: {day: {repo: total so far}}, ...}.
+HISTORY = Path(__file__).with_name("history.json")
 
 
-def get(url):
-    head = {"User-Agent": "profile-charts"}
-    token = os.environ.get("GITHUB_TOKEN")
+def get(url, token=os.environ.get("GITHUB_TOKEN"), accept="application/vnd.github+json"):
+    head = {"User-Agent": "profile-charts", "Accept": accept if "api.github.com" in url else "*/*"}
     if token and url.startswith("https://api.github.com/"):
         head["Authorization"] = f"Bearer {token}"
     with urllib.request.urlopen(urllib.request.Request(url, headers=head), timeout=30) as r:
         return r.read().decode(), r.headers.get("Link") or ""
 
 
-def pages(path):
+def pages(path, **how):
     url, out = f"https://api.github.com/{path}", []
     while url:
-        body, link = get(url)
+        body, link = get(url, **how)
         out += json.loads(body)
         nxt = re.search(r'<([^>]+)>; rel="next"', link)
         url = nxt and nxt[1]
@@ -80,9 +83,12 @@ for r in repos:
     readme = base64.b64decode(maybe(f"https://api.github.com/repos/{USER}/{n}/readme", {}).get("content", "")).decode("utf-8", "replace")
     status = re.search(r"/badge/status-((?:[^-)\s?\"]|--)+)-", readme)
     live = [x for x in rel if not x["prerelease"]] or rel
+    starred = [s["starred_at"][:10] for s in pages(f"repos/{USER}/{n}/stargazers?per_page=100", accept="application/vnd.github.star+json")]
     meta[n] = {
         "description": r["description"] or "", "language": r["language"], "topics": r["topics"],
         "stars": r["stargazers_count"], "fork": r["fork"], "pushed": r["pushed_at"][:10],
+        "created": r["created_at"][:10],
+        "stars_week": sum((today - datetime.date.fromisoformat(d)).days < 7 for d in starred),
         "status": urllib.parse.unquote(status[1]).replace("--", "-").replace("_", " ") if status else "",
         "latest": max(live, key=lambda x: x["published_at"])["tag_name"] if live else "",
         # commits count for half as much every 90 days, so current work rises to the top
@@ -91,6 +97,34 @@ for r in repos:
     size = json.loads(get(f"https://api.github.com/repos/{USER}/{n}/languages")[0])
     for k, v in size.items():
         langs[k] += v / sum(size.values())
+
+if HISTORY.exists():
+    history = json.loads(HISTORY.read_text(encoding="utf-8"))
+else:  # start from the download counts in earlier commits of data.json
+    history = {"through": "", "fortnight": {}, "clones": {}, "downloads": {}}
+    git = lambda *a: subprocess.run(["git", *a], cwd=OUT.parent, capture_output=True, check=True).stdout.decode()
+    for line in git("log", "--reverse", "--format=%H %ct", "--", OUT.name).splitlines():
+        sha, when = line.split()
+        when = datetime.datetime.fromtimestamp(int(when), datetime.timezone.utc).date().isoformat()
+        history["downloads"][when] = json.loads(git("show", f"{sha}:./{OUT.name}"))["downloads"]
+history["downloads"][datetime.datetime.now(datetime.timezone.utc).date().isoformat()] = downloads
+through = []
+for n in meta if os.environ.get("TRAFFIC_TOKEN") else ():
+    try:
+        got = json.loads(get(f"https://api.github.com/repos/{USER}/{n}/traffic/clones", os.environ["TRAFFIC_TOKEN"])[0])
+    except urllib.error.HTTPError as e:
+        print(f"::warning::no clone counts for {n} (HTTP {e.code}), check TRAFFIC_TOKEN")
+        continue
+    kept = history["clones"].setdefault(n, {})
+    for c in got["clones"]:
+        d = c["timestamp"][:10]
+        kept[d] = [max(p) for p in zip(kept.get(d, [0, 0]), (c["count"], c["uniques"]))]
+    history["fortnight"][n] = [got["count"], got["uniques"]]
+    if got["clones"]:
+        through.append(max(c["timestamp"][:10] for c in got["clones"]))
+if through:
+    history["through"] = min(through)  # repos are counted at different hours, so stop at the last day all have
+HISTORY.write_text(re.sub(r"\n {3,}|\n +(?=[\]}])", " ", json.dumps(history, indent=1)) + "\n", encoding="utf-8", newline="\n")
 
 LEDGER.write_text(json.dumps(ledger, indent=1) + "\n", encoding="utf-8", newline="\n")
 total = sum(langs.values())
