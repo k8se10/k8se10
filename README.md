@@ -8,7 +8,7 @@
 
 <p align="center">
 <img src="assets/clones.svg" width="49%" alt="6,778 clones in 14 days, bots and automated builds included">
-<img src="assets/downloads.svg" width="49%" alt="1,290 downloads from 39 releases, +26 on 24 Dec">
+<img src="assets/downloads.svg" width="49%" alt="1,291 downloads from 39 releases, +1 on 25 Dec">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 <a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/upcoming.svg" width="49%" alt="Up and coming: BorderlessComputing. 79 cloners in its latest week. +15 downloads, +1 star this week."></a>
 </p>
 
-<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 5,955 clones, 1,197 downloads; BorderlessComputing: 179 clones, 29 downloads; VI-MW3-Emotes: 166 clones, 0 downloads; OneEncode: 106 clones, 7 downloads; md-plus-plus: 81 clones, 9 downloads; FUT13Enhanced: 68 clones, 0 downloads; OpenNR: 66 clones, 0 downloads; TF3OpenAPI: 44 clones, 0 downloads; MW32011DXVK: 44 clones, 0 downloads; chatgpt-archiver: 43 clones, 16 downloads; isotherm-sans: 26 clones, 32 downloads"></p>
+<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 5,955 clones, 1,198 downloads; BorderlessComputing: 179 clones, 29 downloads; VI-MW3-Emotes: 166 clones, 0 downloads; OneEncode: 106 clones, 7 downloads; md-plus-plus: 81 clones, 9 downloads; FUT13Enhanced: 68 clones, 0 downloads; OpenNR: 66 clones, 0 downloads; TF3OpenAPI: 44 clones, 0 downloads; MW32011DXVK: 44 clones, 0 downloads; chatgpt-archiver: 43 clones, 16 downloads; isotherm-sans: 26 clones, 32 downloads"></p>
 
 <p align="center"><img src="assets/activity.svg" width="100%" alt="Public GitHub contributions per day since July, coloured by project"></p>
 
