@@ -1848,13 +1848,13 @@
   ],
   [
    "2026-12-25",
-   0,
-   null
+   2,
+   "MW32011NCP"
   ],
   [
    "2026-12-26",
-   7,
-   "md-plus-plus"
+   25,
+   "MW32011NCP"
   ]
  ],
  "name": "Kye Savage (OfficialK8)",
@@ -2004,7 +2004,7 @@
    "created": "2026-08-16",
    "status": "",
    "latest": "mdp-v1",
-   "rank": 55.06
+   "rank": 60.06
   },
   "MW32011DXVK": {
    "description": "A fork of DXVK tuned for Call of Duty: Modern Warfare 3 (2011). It is the Vulkan renderer inside MW32011NCP.",
@@ -2060,7 +2060,7 @@
    "created": "2026-07-14",
    "status": "",
    "latest": "v0.0.6-x64",
-   "rank": 994.15
+   "rank": 1009.14
   },
   "OneEncode": {
    "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
@@ -2175,9 +2175,9 @@
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
-  "md-plus-plus": 57,
+  "md-plus-plus": 62,
   "MW32011DXVK": 8,
-  "MW32011NCP": 1883,
+  "MW32011NCP": 1898,
   "OneEncode": 89,
   "OpenNR": 3,
   "TF3OpenAPI": 457,
@@ -2190,7 +2190,7 @@
   "isotherm-sans": 33,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1220,
+  "MW32011NCP": 1229,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
