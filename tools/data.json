@@ -1853,7 +1853,7 @@
   ],
   [
    "2026-12-26",
-   25,
+   33,
    "MW32011NCP"
   ]
  ],
@@ -2004,7 +2004,7 @@
    "created": "2026-08-16",
    "status": "",
    "latest": "mdp-v1",
-   "rank": 60.06
+   "rank": 63.06
   },
   "MW32011DXVK": {
    "description": "A fork of DXVK tuned for Call of Duty: Modern Warfare 3 (2011). It is the Vulkan renderer inside MW32011NCP.",
@@ -2060,7 +2060,7 @@
    "created": "2026-07-14",
    "status": "",
    "latest": "v0.0.6-x64",
-   "rank": 1009.14
+   "rank": 1014.14
   },
   "OneEncode": {
    "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
@@ -2163,11 +2163,11 @@
    ],
    "stars": 0,
    "fork": true,
-   "pushed": "2026-12-21",
+   "pushed": "2026-12-26",
    "created": "2026-12-20",
    "status": "",
    "latest": "",
-   "rank": 34.39
+   "rank": 36.39
   }
  },
  "commits": {
@@ -2175,13 +2175,13 @@
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
-  "md-plus-plus": 62,
+  "md-plus-plus": 65,
   "MW32011DXVK": 8,
-  "MW32011NCP": 1898,
+  "MW32011NCP": 1903,
   "OneEncode": 89,
   "OpenNR": 3,
   "TF3OpenAPI": 457,
-  "VI-MW3-Emotes": 36
+  "VI-MW3-Emotes": 38
  },
  "downloads": {
   "BorderlessComputing": 29,
@@ -2190,7 +2190,7 @@
   "isotherm-sans": 33,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1229,
+  "MW32011NCP": 1230,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2240,7 +2240,7 @@
   ],
   [
    "C",
-   0.0254
+   0.0252
   ],
   [
    "JavaScript",
@@ -2248,11 +2248,11 @@
   ],
   [
    "HTML",
-   0.0041
+   0.0043
   ],
   [
    "PowerShell",
-   0.003
+   0.0031
   ],
   [
    "Java",
