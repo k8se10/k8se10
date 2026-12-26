@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25",
+ "as_of": "2026-12-26",
  "days": [
   [
    "2025-12-21",
@@ -1850,6 +1850,11 @@
    "2026-12-25",
    0,
    null
+  ],
+  [
+   "2026-12-26",
+   0,
+   null
   ]
  ],
  "name": "Kye Savage (OfficialK8)",
@@ -1894,7 +1899,7 @@
    "created": "2026-12-21",
    "status": "",
    "latest": "v0.5.6-beta",
-   "rank": 66.49
+   "rank": 65.98
   },
   "chatgpt-archiver": {
    "description": "Save your ChatGPT conversations as clean Markdown, whole and in bulk. One Windows app that uses your own Chrome, with nothing to install.",
@@ -1918,7 +1923,7 @@
    "created": "2026-08-12",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 6.13
+   "rank": 6.08
   },
   "FUT13Enhanced": {
    "description": "FIFA 13 Ultimate Team on PC, playable again. A local server stands in for the one EA shut down. Single player for now, and built to grow. Pre-alpha.",
@@ -1943,7 +1948,7 @@
    "created": "2026-12-04",
    "status": "pre-alpha",
    "latest": "",
-   "rank": 116.61
+   "rank": 115.72
   },
   "isotherm-sans": {
    "description": "A free geometric sans-serif font family with a tall x-height and angled corners, made for screens. Based on Manrope, under the SIL Open Font License.",
@@ -1968,7 +1973,7 @@
    "created": "2026-08-23",
    "status": "",
    "latest": "v0.5",
-   "rank": 5.93
+   "rank": 5.88
   },
   "md-plus-plus": {
    "description": "A native Windows editor for Markdown, MDP and every other text file",
@@ -1999,7 +2004,7 @@
    "created": "2026-08-16",
    "status": "",
    "latest": "mdp-v1",
-   "rank": 48.43
+   "rank": 48.06
   },
   "MW32011DXVK": {
    "description": "A fork of DXVK tuned for Call of Duty: Modern Warfare 3 (2011). It is the Vulkan renderer inside MW32011NCP.",
@@ -2024,7 +2029,7 @@
    "created": "2026-09-23",
    "status": "",
    "latest": "",
-   "rank": 5.85
+   "rank": 5.81
   },
   "MW32011NCP": {
    "description": "The way to play Call of Duty: Modern Warfare 3 (2011) on PC. Native controller support, Vulkan and DLSS, performance and netcode security fixes, and a plugin API.",
@@ -2055,7 +2060,7 @@
    "created": "2026-07-14",
    "status": "",
    "latest": "v0.0.6-x64",
-   "rank": 1001.84
+   "rank": 994.15
   },
   "OneEncode": {
    "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
@@ -2086,7 +2091,7 @@
    "created": "2026-08-12",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 53.42
+   "rank": 53.01
   },
   "OpenNR": {
    "description": "An open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, for any GPU. Design stage, no code yet.",
@@ -2111,7 +2116,7 @@
    "created": "2026-12-12",
    "status": "design stage",
    "latest": "",
-   "rank": 2.71
+   "rank": 2.69
   },
   "TF3OpenAPI": {
    "description": "An unofficial expansion and modding platform for Transport Fever 3: live departure boards, British roads, a day clock, older mods and performance fixes. In development.",
@@ -2135,7 +2140,7 @@
    "created": "2026-10-11",
    "status": "in development",
    "latest": "",
-   "rank": 262.19
+   "rank": 260.17
   },
   "VI-MW3-Emotes": {
    "description": "Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011), with an emote wheel, music and a party mode. A maintained fork of VI Emotes; the MW3 version is an NCP plugin.",
@@ -2162,7 +2167,7 @@
    "created": "2026-12-20",
    "status": "",
    "latest": "",
-   "rank": 34.65
+   "rank": 34.39
   }
  },
  "commits": {
@@ -2185,7 +2190,7 @@
   "isotherm-sans": 33,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1212,
+  "MW32011NCP": 1215,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
