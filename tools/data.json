@@ -1788,12 +1788,12 @@
   ],
   [
    "2026-12-20",
-   39,
+   73,
    "MW32011NCP"
   ],
   [
    "2026-12-21",
-   26,
+   28,
    "BorderlessComputing"
   ],
   [
@@ -1818,13 +1818,13 @@
   ],
   [
    "2026-12-26",
-   33,
+   37,
    "MW32011NCP"
   ],
   [
    "2026-12-27",
-   0,
-   null
+   32,
+   "MW32011NCP"
   ]
  ],
  "name": "Kye Savage (OfficialK8)",
@@ -1839,7 +1839,7 @@
    "https://www.youtube.com/@officialk8music"
   ]
  ],
- "last_commit": "2026-12-26",
+ "last_commit": "2026-12-27",
  "repos": {
   "BorderlessComputing": {
    "description": "One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders.",
@@ -2030,7 +2030,7 @@
    "created": "2026-07-14",
    "status": "",
    "latest": "v0.0.6-x64",
-   "rank": 1006.36
+   "rank": 1076.45
   },
   "OneEncode": {
    "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
@@ -2113,7 +2113,7 @@
    "rank": 258.18
   },
   "VI-MW3-Emotes": {
-   "description": "Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011), with an emote wheel, music and a party mode. A maintained fork of VI Emotes; the MW3 version is an NCP plugin.",
+   "description": "Moved into NCP: github.com/k8se10/MW32011NCP, folder emotes/. Archived.",
    "language": "C++",
    "topics": [
     "animation",
@@ -2133,11 +2133,11 @@
    ],
    "stars": 0,
    "fork": true,
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "created": "2026-12-20",
    "status": "",
    "latest": "",
-   "rank": 36.11
+   "rank": 42.11
   }
  },
  "commits": {
@@ -2147,20 +2147,20 @@
   "isotherm-sans": 14,
   "md-plus-plus": 65,
   "MW32011DXVK": 8,
-  "MW32011NCP": 1903,
+  "MW32011NCP": 1975,
   "OneEncode": 89,
   "OpenNR": 3,
   "TF3OpenAPI": 457,
-  "VI-MW3-Emotes": 38
+  "VI-MW3-Emotes": 44
  },
  "downloads": {
-  "BorderlessComputing": 29,
+  "BorderlessComputing": 30,
   "chatgpt-archiver": 16,
   "FUT13Enhanced": 0,
   "isotherm-sans": 33,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1233,
+  "MW32011NCP": 1238,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2182,11 +2182,11 @@
  "languages": [
   [
    "C++",
-   0.3842
+   0.3817
   ],
   [
    "Python",
-   0.2381
+   0.2383
   ],
   [
    "C#",
@@ -2202,15 +2202,15 @@
   ],
   [
    "Lua",
-   0.0432
+   0.0431
   ],
   [
    "Luau",
-   0.0265
+   0.0295
   ],
   [
    "C",
-   0.0252
+   0.0247
   ],
   [
    "JavaScript",
@@ -2226,7 +2226,7 @@
   ],
   [
    "Java",
-   0.0027
+   0.0025
   ],
   [
    "CSS",
@@ -2250,7 +2250,7 @@
   ],
   [
    "Batchfile",
-   0.0003
+   0.0004
   ],
   [
    "Rich Text Format",
@@ -2270,7 +2270,7 @@
   ],
   [
    "GSC",
-   0.0001
+   0.0
   ],
   [
    "Assembly",

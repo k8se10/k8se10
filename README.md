@@ -7,16 +7,16 @@
 <p align="center"><img src="assets/flexes.svg" width="100%" alt="Live totals: commits, downloads, releases, best days and stars"></p>
 
 <p align="center">
-<img src="assets/clones.svg" width="49%" alt="7,674 clones in 17 days, bots and automated builds included">
-<img src="assets/downloads.svg" width="49%" alt="1,327 downloads from 39 releases, +2 on 27 Dec">
+<img src="assets/clones.svg" width="49%" alt="7,711 clones in 18 days, bots and automated builds included">
+<img src="assets/downloads.svg" width="49%" alt="1,333 downloads from 39 releases, +8 on 27 Dec">
 </p>
 
 <p align="center">
 <a href="https://github.com/k8se10/md-plus-plus"><img src="assets/breakout.svg" width="49%" alt="Breakout: md-plus-plus. 18.5x the cloners of the week before. +9 downloads this week."></a>
-<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/upcoming.svg" width="49%" alt="Up and coming: BorderlessComputing. 153 cloners in its latest week. +15 downloads, +1 star this week."></a>
+<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/upcoming.svg" width="49%" alt="Up and coming: BorderlessComputing. 167 cloners in its latest week. +16 downloads, +1 star this week."></a>
 </p>
 
-<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 4,146 clones, 1,233 downloads; md-plus-plus: 548 clones, 9 downloads; BorderlessComputing: 335 clones, 29 downloads; VI-MW3-Emotes: 204 clones, 0 downloads; OneEncode: 94 clones, 7 downloads; OpenNR: 68 clones, 0 downloads; FUT13Enhanced: 57 clones, 0 downloads; TF3OpenAPI: 41 clones, 0 downloads; isotherm-sans: 28 clones, 33 downloads; chatgpt-archiver: 13 clones, 16 downloads; MW32011DXVK: 7 clones, 0 downloads"></p>
+<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 4,146 clones, 1,238 downloads; md-plus-plus: 548 clones, 9 downloads; BorderlessComputing: 356 clones, 30 downloads; VI-MW3-Emotes: 207 clones, 0 downloads; OneEncode: 82 clones, 7 downloads; FUT13Enhanced: 56 clones, 0 downloads; TF3OpenAPI: 45 clones, 0 downloads; isotherm-sans: 31 clones, 33 downloads; OpenNR: 29 clones, 0 downloads; chatgpt-archiver: 11 clones, 16 downloads; MW32011DXVK: 6 clones, 0 downloads"></p>
 
 <p align="center"><img src="assets/activity.svg" width="100%" alt="Public GitHub contributions per day since July, coloured by project"></p>
 
@@ -38,7 +38,7 @@
 
 <p align="center">
 <a href="https://github.com/k8se10/OneEncode"><img src="assets/repo-OneEncode.svg" width="49%" alt="OneEncode: Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS."></a>
-<a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Fortnite-style emotes for GTA VI and Call of Duty: Modern Warfare 3 (2011), with an emote wheel, music and a party mode. A maintained fork of VI Emotes; the MW3 version is an NCP plugin."></a>
+<a href="https://github.com/k8se10/VI-MW3-Emotes"><img src="assets/repo-VI-MW3-Emotes.svg" width="49%" alt="VI-MW3-Emotes: Moved into NCP: github.com/k8se10/MW32011NCP, folder emotes/. Archived."></a>
 </p>
 
 <p align="center">
