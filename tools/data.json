@@ -2160,7 +2160,7 @@
   "isotherm-sans": 33,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1238,
+  "MW32011NCP": 1242,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2182,7 +2182,7 @@
  "languages": [
   [
    "C++",
-   0.3817
+   0.3818
   ],
   [
    "Python",
@@ -2206,7 +2206,7 @@
   ],
   [
    "Luau",
-   0.0295
+   0.0294
   ],
   [
    "C",

@@ -7,16 +7,16 @@
 <p align="center"><img src="assets/flexes.svg" width="100%" alt="Live totals: commits, downloads, releases, best days and stars"></p>
 
 <p align="center">
-<img src="assets/clones.svg" width="49%" alt="7,711 clones in 18 days, bots and automated builds included">
-<img src="assets/downloads.svg" width="49%" alt="1,333 downloads from 39 releases, +8 on 27 Dec">
+<img src="assets/clones.svg" width="49%" alt="7,873 clones in 18 days, bots and automated builds included">
+<img src="assets/downloads.svg" width="49%" alt="1,337 downloads from 39 releases, +12 on 27 Dec">
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/md-plus-plus"><img src="assets/breakout.svg" width="49%" alt="Breakout: md-plus-plus. 18.5x the cloners of the week before. +9 downloads this week."></a>
+<a href="https://github.com/k8se10/md-plus-plus"><img src="assets/breakout.svg" width="49%" alt="Breakout: md-plus-plus. 56.5x the cloners of the week before. +9 downloads this week."></a>
 <a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/upcoming.svg" width="49%" alt="Up and coming: BorderlessComputing. 167 cloners in its latest week. +16 downloads, +1 star this week."></a>
 </p>
 
-<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 4,146 clones, 1,238 downloads; md-plus-plus: 548 clones, 9 downloads; BorderlessComputing: 356 clones, 30 downloads; VI-MW3-Emotes: 207 clones, 0 downloads; OneEncode: 82 clones, 7 downloads; FUT13Enhanced: 56 clones, 0 downloads; TF3OpenAPI: 45 clones, 0 downloads; isotherm-sans: 31 clones, 33 downloads; OpenNR: 29 clones, 0 downloads; chatgpt-archiver: 11 clones, 16 downloads; MW32011DXVK: 6 clones, 0 downloads"></p>
+<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 3,136 clones, 1,242 downloads; md-plus-plus: 608 clones, 9 downloads; BorderlessComputing: 356 clones, 30 downloads; VI-MW3-Emotes: 207 clones, 0 downloads; OneEncode: 82 clones, 7 downloads; FUT13Enhanced: 56 clones, 0 downloads; TF3OpenAPI: 45 clones, 0 downloads; isotherm-sans: 31 clones, 33 downloads; OpenNR: 29 clones, 0 downloads; chatgpt-archiver: 11 clones, 16 downloads; MW32011DXVK: 6 clones, 0 downloads"></p>
 
 <p align="center"><img src="assets/activity.svg" width="100%" alt="Public GitHub contributions per day since July, coloured by project"></p>
 
