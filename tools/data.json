@@ -1838,7 +1838,7 @@
   ],
   [
    "2026-12-30",
-   1,
+   9,
    "MW32011NCP"
   ]
  ],
@@ -2045,7 +2045,7 @@
    "created": "2026-07-14",
    "status": "",
    "latest": "v0.0.7-x64",
-   "rank": 1102.85
+   "rank": 1110.85
   },
   "OneEncode": {
    "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
@@ -2162,20 +2162,20 @@
   "isotherm-sans": 14,
   "md-plus-plus": 65,
   "MW32011DXVK": 8,
-  "MW32011NCP": 2027,
+  "MW32011NCP": 2035,
   "OneEncode": 89,
   "OpenNR": 3,
   "TF3OpenAPI": 457,
   "VI-MW3-Emotes": 44
  },
  "downloads": {
-  "BorderlessComputing": 30,
+  "BorderlessComputing": 32,
   "chatgpt-archiver": 19,
   "FUT13Enhanced": 0,
   "isotherm-sans": 33,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1325,
+  "MW32011NCP": 1336,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
