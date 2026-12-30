@@ -8,15 +8,15 @@
 
 <p align="center">
 <img src="assets/clones.svg" width="49%" alt="9,000 clones in 20 days, bots and automated builds included">
-<img src="assets/downloads.svg" width="49%" alt="1,405 downloads from 40 releases, +31 on 29 Dec">
+<img src="assets/downloads.svg" width="49%" alt="1,413 downloads from 40 releases, +8 on 30 Dec">
 </p>
 
 <p align="center">
 <a href="https://github.com/k8se10/md-plus-plus"><img src="assets/breakout.svg" width="49%" alt="Breakout: md-plus-plus. 37.1x the cloners of the week before. +9 downloads this week."></a>
-<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/upcoming.svg" width="49%" alt="Up and coming: BorderlessComputing. 159 cloners in its latest week. +7 downloads this week."></a>
+<a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/upcoming.svg" width="49%" alt="Up and coming: BorderlessComputing. 159 cloners in its latest week. +3 downloads this week."></a>
 </p>
 
-<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 2,583 clones, 1,310 downloads; md-plus-plus: 706 clones, 9 downloads; BorderlessComputing: 383 clones, 30 downloads; VI-MW3-Emotes: 266 clones, 0 downloads; FUT13Enhanced: 51 clones, 0 downloads; TF3OpenAPI: 47 clones, 0 downloads; isotherm-sans: 39 clones, 33 downloads; OneEncode: 35 clones, 7 downloads; OpenNR: 14 clones, 0 downloads; chatgpt-archiver: 12 clones, 16 downloads; MW32011DXVK: 7 clones, 0 downloads"></p>
+<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 2,583 clones, 1,315 downloads; md-plus-plus: 706 clones, 9 downloads; BorderlessComputing: 383 clones, 30 downloads; VI-MW3-Emotes: 266 clones, 0 downloads; FUT13Enhanced: 51 clones, 0 downloads; TF3OpenAPI: 47 clones, 0 downloads; isotherm-sans: 39 clones, 33 downloads; OneEncode: 35 clones, 7 downloads; OpenNR: 14 clones, 0 downloads; chatgpt-archiver: 12 clones, 19 downloads; MW32011DXVK: 7 clones, 0 downloads"></p>
 
 <p align="center"><img src="assets/activity.svg" width="100%" alt="Public GitHub contributions per day since July, coloured by project"></p>
 
