@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "days": [
   [
    "2025-12-28",
@@ -1838,7 +1838,12 @@
   ],
   [
    "2026-12-30",
-   18,
+   19,
+   "MW32011NCP"
+  ],
+  [
+   "2026-12-31",
+   4,
    "MW32011NCP"
   ]
  ],
@@ -1854,7 +1859,7 @@
    "https://www.youtube.com/@officialk8music"
   ]
  ],
- "last_commit": "2026-12-30",
+ "last_commit": "2026-12-31",
  "repos": {
   "BorderlessComputing": {
    "description": "One mouse, keyboard and controller across all your PCs, on any network. A modern fork of Mouse Without Borders.",
@@ -1880,11 +1885,11 @@
    ],
    "stars": 1,
    "fork": false,
-   "pushed": "2026-12-30",
+   "pushed": "2026-12-31",
    "created": "2026-12-21",
    "status": "",
    "latest": "v0.5.6-beta",
-   "rank": 63.98
+   "rank": 63.49
   },
   "chatgpt-archiver": {
    "description": "Save your ChatGPT conversations as clean Markdown, whole and in bulk. One Windows app that uses your own Chrome, with nothing to install.",
@@ -1908,7 +1913,7 @@
    "created": "2026-08-12",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 5.9
+   "rank": 5.85
   },
   "FUT13Enhanced": {
    "description": "FIFA 13 Ultimate Team on PC, playable again. A local server stands in for the one EA shut down. Single player for now, and built to grow. Pre-alpha.",
@@ -1933,7 +1938,7 @@
    "created": "2026-12-04",
    "status": "pre-alpha",
    "latest": "",
-   "rank": 112.21
+   "rank": 111.35
   },
   "isotherm-sans": {
    "description": "A free geometric sans-serif font family with a tall x-height and angled corners, made for screens. Based on Manrope, under the SIL Open Font License.",
@@ -1958,7 +1963,7 @@
    "created": "2026-08-23",
    "status": "",
    "latest": "v0.5",
-   "rank": 5.71
+   "rank": 5.66
   },
   "md-plus-plus": {
    "description": "A native Windows editor for Markdown, MDP and every other text file",
@@ -1985,11 +1990,11 @@
    ],
    "stars": 1,
    "fork": false,
-   "pushed": "2026-12-30",
+   "pushed": "2026-12-31",
    "created": "2026-08-16",
    "status": "",
    "latest": "mdp-v1",
-   "rank": 61.15
+   "rank": 60.68
   },
   "MW32011DXVK": {
    "description": "A fork of DXVK tuned for Call of Duty: Modern Warfare 3 (2011). It is the Vulkan renderer inside MW32011NCP.",
@@ -2014,7 +2019,7 @@
    "created": "2026-09-23",
    "status": "",
    "latest": "",
-   "rank": 5.63
+   "rank": 5.59
   },
   "MW32011NCP": {
    "description": "The way to play Call of Duty: Modern Warfare 3 (2011) on PC. Native controller support, Vulkan and DLSS, performance and netcode security fixes, and a plugin API.",
@@ -2041,11 +2046,11 @@
    ],
    "stars": 18,
    "fork": false,
-   "pushed": "2026-12-30",
+   "pushed": "2026-12-31",
    "created": "2026-07-14",
    "status": "",
-   "latest": "addon-newyear27-r1",
-   "rank": 1119.85
+   "latest": "addon-hangout27-r1",
+   "rank": 1116.25
   },
   "OneEncode": {
    "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
@@ -2076,7 +2081,7 @@
    "created": "2026-08-12",
    "status": "",
    "latest": "v0.3.2",
-   "rank": 51.4
+   "rank": 51.0
   },
   "OpenNR": {
    "description": "An open neural rendering SDK: a finishing pass for frames that are already good. Vulkan compute, for any GPU. Design stage, no code yet.",
@@ -2101,7 +2106,7 @@
    "created": "2026-12-12",
    "status": "design stage",
    "latest": "",
-   "rank": 2.61
+   "rank": 2.59
   },
   "TF3OpenAPI": {
    "description": "An unofficial expansion and modding platform for Transport Fever 3: live departure boards, British roads, a day clock, older mods and performance fixes. In development.",
@@ -2125,7 +2130,7 @@
    "created": "2026-10-11",
    "status": "in development",
    "latest": "",
-   "rank": 252.28
+   "rank": 250.35
   },
   "VI-MW3-Emotes": {
    "description": "Moved into NCP: github.com/k8se10/MW32011NCP, folder emotes/. Archived.",
@@ -2152,7 +2157,7 @@
    "created": "2026-12-20",
    "status": "",
    "latest": "",
-   "rank": 41.15
+   "rank": 40.83
   }
  },
  "commits": {
@@ -2162,7 +2167,7 @@
   "isotherm-sans": 14,
   "md-plus-plus": 65,
   "MW32011DXVK": 8,
-  "MW32011NCP": 2044,
+  "MW32011NCP": 2049,
   "OneEncode": 89,
   "OpenNR": 3,
   "TF3OpenAPI": 457,
@@ -2175,7 +2180,7 @@
   "isotherm-sans": 33,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1365,
+  "MW32011NCP": 1419,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2188,7 +2193,7 @@
   "isotherm-sans": 1,
   "md-plus-plus": 2,
   "MW32011DXVK": 0,
-  "MW32011NCP": 24,
+  "MW32011NCP": 26,
   "OneEncode": 4,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
