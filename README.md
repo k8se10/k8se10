@@ -8,15 +8,15 @@
 
 <p align="center">
 <img src="assets/clones.svg" width="49%" alt="10,168 clones in 23 days, bots and automated builds included">
-<img src="assets/downloads.svg" width="49%" alt="1,655 downloads from 46 releases, +84 on 1 Jan">
+<img src="assets/downloads.svg" width="49%" alt="1,659 downloads from 46 releases, +88 on 1 Jan">
 </p>
 
 <p align="center">
-<a href="https://github.com/k8se10/MW32011NCP"><img src="assets/breakout.svg" width="49%" alt="Breakout: MW32011NCP. 1.8x the cloners of the week before. +341 downloads this week."></a>
+<a href="https://github.com/k8se10/MW32011NCP"><img src="assets/breakout.svg" width="49%" alt="Breakout: MW32011NCP. 1.8x the cloners of the week before. +345 downloads this week."></a>
 <a href="https://github.com/k8se10/BorderlessComputing"><img src="assets/upcoming.svg" width="49%" alt="Up and coming: BorderlessComputing. 74 cloners in its latest week. +3 downloads this week."></a>
 </p>
 
-<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 2,895 clones, 1,553 downloads; md-plus-plus: 774 clones, 9 downloads; BorderlessComputing: 418 clones, 32 downloads; VI-MW3-Emotes: 305 clones, 0 downloads; TF3OpenAPI: 52 clones, 0 downloads; isotherm-sans: 39 clones, 34 downloads; FUT13Enhanced: 20 clones, 0 downloads; OneEncode: 12 clones, 7 downloads; chatgpt-archiver: 11 clones, 20 downloads; OpenNR: 11 clones, 0 downloads; MW32011DXVK: 2 clones, 0 downloads"></p>
+<p align="center"><img src="assets/board.svg" width="100%" alt="Clones, cloners, trend, downloads and stars for every project. MW32011NCP: 2,895 clones, 1,557 downloads; md-plus-plus: 774 clones, 9 downloads; BorderlessComputing: 418 clones, 32 downloads; VI-MW3-Emotes: 305 clones, 0 downloads; TF3OpenAPI: 52 clones, 0 downloads; isotherm-sans: 39 clones, 34 downloads; FUT13Enhanced: 20 clones, 0 downloads; OneEncode: 12 clones, 7 downloads; chatgpt-archiver: 11 clones, 20 downloads; OpenNR: 11 clones, 0 downloads; MW32011DXVK: 2 clones, 0 downloads; Cwater: 0 clones, 0 downloads"></p>
 
 <p align="center"><img src="assets/activity.svg" width="100%" alt="Public GitHub contributions per day since July, coloured by project"></p>
 
@@ -24,6 +24,10 @@
 
 <p align="center">
 <a href="https://github.com/k8se10/MW32011NCP"><img src="assets/repo-MW32011NCP.svg" width="100%" alt="MW32011NCP: The way to play Call of Duty: Modern Warfare 3 (2011) on PC. Native controller support, Vulkan and DLSS, performance and netcode security fixes, and a plugin API."></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/k8se10/Cwater"><img src="https://raw.githubusercontent.com/k8se10/Cwater/readme-live/banner.svg" width="100%" alt="Cwater: Cwater: fluids for games, each with its real properties: water, blood, honey, mud, lava and more. C++20, Vulkan compute, header only, MIT."></a>
 </p>
 
 <p align="center">

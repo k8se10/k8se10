@@ -1848,7 +1848,7 @@
   ],
   [
    "2027-01-01",
-   13,
+   21,
    "MW32011NCP"
   ]
  ],
@@ -1892,6 +1892,7 @@
    "fork": false,
    "pushed": "2027-01-01",
    "created": "2026-12-21",
+   "banner": "",
    "status": "",
    "latest": "v0.5.6-beta",
    "rank": 63.0
@@ -1916,9 +1917,31 @@
    "fork": false,
    "pushed": "2026-12-10",
    "created": "2026-08-12",
+   "banner": "",
    "status": "",
    "latest": "v0.3.2",
    "rank": 5.81
+  },
+  "Cwater": {
+   "description": "Cwater: fluids for games, each with its real properties: water, blood, honey, mud, lava and more. C++20, Vulkan compute, header only, MIT.",
+   "language": "C++",
+   "topics": [
+    "cpp20",
+    "fluid-simulation",
+    "gamedev",
+    "header-only",
+    "shallow-water",
+    "vulkan",
+    "water"
+   ],
+   "stars": 0,
+   "fork": false,
+   "pushed": "2027-01-01",
+   "created": "2027-01-01",
+   "banner": "https://raw.githubusercontent.com/k8se10/Cwater/readme-live/banner.svg",
+   "status": "",
+   "latest": "",
+   "rank": 0
   },
   "FUT13Enhanced": {
    "description": "FIFA 13 Ultimate Team on PC, playable again. A local server stands in for the one EA shut down. Single player for now, and built to grow. Pre-alpha.",
@@ -1941,6 +1964,7 @@
    "fork": false,
    "pushed": "2026-12-14",
    "created": "2026-12-04",
+   "banner": "",
    "status": "pre-alpha",
    "latest": "",
    "rank": 110.49
@@ -1966,6 +1990,7 @@
    "fork": false,
    "pushed": "2026-12-10",
    "created": "2026-08-23",
+   "banner": "",
    "status": "",
    "latest": "v0.5",
    "rank": 5.62
@@ -1997,6 +2022,7 @@
    "fork": false,
    "pushed": "2027-01-01",
    "created": "2026-08-16",
+   "banner": "",
    "status": "",
    "latest": "mdp-v1",
    "rank": 60.21
@@ -2022,6 +2048,7 @@
    "fork": true,
    "pushed": "2026-12-08",
    "created": "2026-09-23",
+   "banner": "",
    "status": "",
    "latest": "",
    "rank": 5.55
@@ -2053,9 +2080,10 @@
    "fork": false,
    "pushed": "2027-01-01",
    "created": "2026-07-14",
+   "banner": "",
    "status": "",
    "latest": "v0.0.9-x64",
-   "rank": 1136.56
+   "rank": 1138.56
   },
   "OneEncode": {
    "description": "Multistream from your own PC and keep a rerun channel on air while you are away. Decodes your stream once, then sends each platform its own version. For Windows and OBS.",
@@ -2084,6 +2112,7 @@
    "fork": false,
    "pushed": "2026-12-14",
    "created": "2026-08-12",
+   "banner": "",
    "status": "",
    "latest": "v0.3.2",
    "rank": 50.61
@@ -2109,6 +2138,7 @@
    "fork": false,
    "pushed": "2026-12-12",
    "created": "2026-12-12",
+   "banner": "",
    "status": "design stage",
    "latest": "",
    "rank": 2.57
@@ -2133,6 +2163,7 @@
    "fork": false,
    "pushed": "2026-12-11",
    "created": "2026-10-11",
+   "banner": "",
    "status": "in development",
    "latest": "",
    "rank": 248.42
@@ -2160,6 +2191,7 @@
    "fork": true,
    "pushed": "2026-12-27",
    "created": "2026-12-20",
+   "banner": "",
    "status": "",
    "latest": "",
    "rank": 40.52
@@ -2168,11 +2200,12 @@
  "commits": {
   "BorderlessComputing": 68,
   "chatgpt-archiver": 16,
+  "Cwater": 0,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
   "md-plus-plus": 65,
   "MW32011DXVK": 8,
-  "MW32011NCP": 2078,
+  "MW32011NCP": 2080,
   "OneEncode": 89,
   "OpenNR": 3,
   "TF3OpenAPI": 457,
@@ -2181,11 +2214,12 @@
  "downloads": {
   "BorderlessComputing": 32,
   "chatgpt-archiver": 20,
+  "Cwater": 0,
   "FUT13Enhanced": 0,
   "isotherm-sans": 34,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1553,
+  "MW32011NCP": 1557,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2194,6 +2228,7 @@
  "releases": {
   "BorderlessComputing": 7,
   "chatgpt-archiver": 4,
+  "Cwater": 0,
   "FUT13Enhanced": 0,
   "isotherm-sans": 1,
   "md-plus-plus": 2,
@@ -2207,59 +2242,59 @@
  "languages": [
   [
    "C++",
-   0.3818
+   0.4378
   ],
   [
    "Python",
-   0.2384
+   0.2168
   ],
   [
    "C#",
-   0.0962
+   0.0874
   ],
   [
    "TypeScript",
-   0.0889
+   0.0808
   ],
   [
    "Rust",
-   0.0748
+   0.068
   ],
   [
    "Lua",
-   0.0431
+   0.0392
   ],
   [
    "Luau",
-   0.0294
+   0.0267
   ],
   [
    "C",
-   0.0247
+   0.0224
   ],
   [
    "JavaScript",
-   0.0058
+   0.0053
   ],
   [
    "HTML",
-   0.0043
+   0.0039
   ],
   [
    "PowerShell",
-   0.0031
+   0.0028
   ],
   [
    "Java",
-   0.0025
+   0.0023
   ],
   [
    "CSS",
-   0.0025
+   0.0023
   ],
   [
    "GLSL",
-   0.0017
+   0.0015
   ],
   [
    "CMake",
@@ -2275,7 +2310,7 @@
   ],
   [
    "Batchfile",
-   0.0004
+   0.0003
   ],
   [
    "Rich Text Format",
