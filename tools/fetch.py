@@ -45,6 +45,17 @@ def maybe(url, default):
         raise
 
 
+def banner(repo):
+    """A repo can draw a banner of its own: banner.svg on its branch readme-live. It is then shown instead of a card."""
+    url = f"https://raw.githubusercontent.com/{USER}/{repo}/readme-live/banner.svg"
+    try:
+        return url if get(url)[0].startswith("<svg") else ""
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return ""
+        raise
+
+
 html, _ = get(f"https://github.com/users/{USER}/contributions")
 tips = {i: 0 if t.startswith("No ") else int(re.match(r"[\d,]+", t)[0].replace(",", ""))
         for i, t in re.findall(r'<tool-tip[^>]*\bfor="(contribution-day[^"]+)"[^>]*>\s*([^<]+)<', html)}
@@ -86,7 +97,7 @@ for r in repos:
     meta[n] = {
         "description": r["description"] or "", "language": r["language"], "topics": r["topics"],
         "stars": r["stargazers_count"], "fork": r["fork"], "pushed": r["pushed_at"][:10],
-        "created": r["created_at"][:10],
+        "created": r["created_at"][:10], "banner": banner(n),
         "status": urllib.parse.unquote(status[1]).replace("--", "-").replace("_", " ") if status else "",
         "latest": max(live, key=lambda x: x["published_at"])["tag_name"] if live else "",
         # commits count for half as much every 90 days, so current work rises to the top

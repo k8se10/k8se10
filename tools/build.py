@@ -5,6 +5,7 @@ Nothing on the page is typed in here. To change what it says, edit it on GitHub:
   banner roles        your profile bio
   card text, badges   each repo's description, topics, releases and README status badge
   channel buttons     the social links on your profile
+A repo that draws a banner of its own (banner.svg on its branch readme-live) has that shown, full width, instead of a card.
 Cards are ordered by recent commits. The first one is the big one, and new public repos
 appear by themselves. picks() chooses the breakout and up-and-coming projects from the
 last week of tools/history.json. tools/style.json remembers the colour each repo was given.
@@ -889,7 +890,8 @@ def readme():
 
     def link(name, width):
         alt = html.escape(f"{name}: {REPOS[name]['description']}".rstrip(": "))
-        return f'<a href="https://github.com/{USER}/{quote(name)}"><img src="assets/repo-{quote(name)}.svg" width="{width}" alt="{alt}"></a>'
+        src = REPOS[name].get("banner") or f"assets/repo-{quote(name)}.svg"
+        return f'<a href="https://github.com/{USER}/{quote(name)}"><img src="{src}" width="{width}" alt="{alt}"></a>'
 
     def pair(*files):
         out = []
@@ -909,8 +911,11 @@ def readme():
     if ORDER:
         parts.append("## Projects")
         parts.append(f'<p align="center">\n{link(ORDER[0], "100%")}\n</p>')
-    for i in range(1, len(ORDER), 2):
-        parts.append('<p align="center">\n' + "\n".join(link(n, "49%") for n in ORDER[i:i+2]) + "\n</p>")
+    wide = [n for n in ORDER[1:] if REPOS[n].get("banner")]
+    rest = [n for n in ORDER[1:] if n not in wide]
+    parts += [f'<p align="center">\n{link(n, "100%")}\n</p>' for n in wide]
+    for i in range(0, len(rest), 2):
+        parts.append('<p align="center">\n' + "\n".join(link(n, "49%") for n in rest[i:i+2]) + "\n</p>")
     parts.append("## Languages and tools")
     parts.append(full("languages", "Languages used across my public projects"))
     tools = [(n, LOGOS.get(n, n.lower())) for n, _ in DATA["languages"][:6]]
@@ -938,7 +943,8 @@ languages()
 ALT = {"clones": clones(), "downloads": downloads(), "board": board(),
        "breakout": spotlight("breakout", "Breakout", BREAKOUT, "Nothing has broken out this week. A project lands here when its cloners grow by half or more in a week."),
        "upcoming": spotlight("upcoming", "Up and coming", UPCOMING, "No new projects right now.")}
-for i, name in enumerate(ORDER):
-    card(name, "big" if i == 0 else "mid" if i < 5 else "small")
+small = [n for n in ORDER if not REPOS[n].get("banner")]          # those with a banner of their own need no card
+for i, name in enumerate(small):
+    card(name, "big" if name == ORDER[0] else "mid" if i < 5 else "small")
 readme()
 print(len(ORDER), "repos:", ", ".join(ORDER))
