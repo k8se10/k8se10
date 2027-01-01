@@ -1848,7 +1848,7 @@
   ],
   [
    "2027-01-01",
-   21,
+   25,
    "MW32011NCP"
   ]
  ],
@@ -1934,7 +1934,7 @@
     "vulkan",
     "water"
    ],
-   "stars": 0,
+   "stars": 1,
    "fork": false,
    "pushed": "2027-01-01",
    "created": "2027-01-01",
@@ -2219,7 +2219,7 @@
   "isotherm-sans": 34,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1557,
+  "MW32011NCP": 1562,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
