@@ -889,7 +889,7 @@ def readme():
         return f'<p align="center"><img src="assets/{name}.svg" width="100%" alt="{html.escape(alt)}"></p>'
 
     def link(name, width):
-        alt = html.escape(f"{name}: {REPOS[name]['description']}".rstrip(": "))
+        alt = html.escape(f"{name}: {REPOS[name]['description'].removeprefix(name + ': ')}".rstrip(": "))
         src = REPOS[name].get("banner") or f"assets/repo-{quote(name)}.svg"
         return f'<a href="https://github.com/{USER}/{quote(name)}"><img src="{src}" width="{width}" alt="{alt}"></a>'
 
