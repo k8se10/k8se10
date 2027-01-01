@@ -1848,7 +1848,7 @@
   ],
   [
    "2027-01-01",
-   25,
+   31,
    "MW32011NCP"
   ]
  ],
@@ -1941,7 +1941,7 @@
    "banner": "https://raw.githubusercontent.com/k8se10/Cwater/readme-live/banner.svg",
    "status": "",
    "latest": "",
-   "rank": 0
+   "rank": 13.0
   },
   "FUT13Enhanced": {
    "description": "FIFA 13 Ultimate Team on PC, playable again. A local server stands in for the one EA shut down. Single player for now, and built to grow. Pre-alpha.",
@@ -2200,7 +2200,7 @@
  "commits": {
   "BorderlessComputing": 68,
   "chatgpt-archiver": 16,
-  "Cwater": 0,
+  "Cwater": 13,
   "FUT13Enhanced": 137,
   "isotherm-sans": 14,
   "md-plus-plus": 65,
@@ -2219,7 +2219,7 @@
   "isotherm-sans": 34,
   "md-plus-plus": 9,
   "MW32011DXVK": 0,
-  "MW32011NCP": 1562,
+  "MW32011NCP": 1575,
   "OneEncode": 7,
   "OpenNR": 0,
   "TF3OpenAPI": 0,
@@ -2242,11 +2242,11 @@
  "languages": [
   [
    "C++",
-   0.4378
+   0.4365
   ],
   [
    "Python",
-   0.2168
+   0.2182
   ],
   [
    "C#",
